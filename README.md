@@ -1,4 +1,4 @@
-# Cyber_odyssey
+# Cyber_Journey
 
 ## Integrantes
 
