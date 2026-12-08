@@ -79,7 +79,6 @@ class Personagem:
         self.__time = time
         self.__ataque = ataque
         self.__defesa = defesa
-        self.__ruido = 0
 
     @property
     def nome(self):
