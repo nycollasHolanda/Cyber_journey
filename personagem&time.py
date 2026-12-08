@@ -70,11 +70,10 @@ class PurpleTeam(Time):
     def descricao(self):
         return "Equilibrado: dano e ruído medianos."
 
+
 # Personagem
 
 class Personagem:
-    RUIDO_MAXIMO = 100
-
     def __init__(self, nome, time, ataque=10, defesa=10):
         self.__nome = nome
         self.__time = time
@@ -82,4 +81,29 @@ class Personagem:
         self.__defesa = defesa
         self.__ruido = 0
 
+    @property
+    def nome(self):
+        return self.__nome
+
+    @property
+    def time(self):
+        return self.__time
+
+    @property
+    def ataque(self):
+        return self.__ataque
+
+    @property
+    def defesa(self):
+        return self.__defesa
+
+    # Regras de jogo
+
+    # dano final = (dano da ferramenta + ataque do personagem) * multiplicador do time
+    def calcular_dano(self, dano_base):
+        return self.__time.modificar_dano(dano_base + self.__ataque)
+
+    # ruído final = ruído da ferramenta * multiplicador do time
+    def calcular_ruido(self, ruido_base):
+        return self.__time.modificar_ruido(ruido_base)
     
