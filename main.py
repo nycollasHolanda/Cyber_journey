@@ -1,5 +1,8 @@
 from abc import ABC, abstractmethod
 
+
+# CLASSES FERRAAMENTAS
+
 class Ferramentas(ABC):
     def __init__(self, nome, descricao):
         self.__nome = nome
@@ -16,8 +19,6 @@ class Ferramentas(ABC):
 class FerramentasAtaque(Ferramentas):
     def __init__(self, nome, descricao, dano):
         super().__init__(nome, descricao)
-        self.__nome = nome
-        self.__descricao = descricao
         self.__dano = dano 
     
     def usar(self):
@@ -25,11 +26,11 @@ class FerramentasAtaque(Ferramentas):
 
     @property
     def nome(self):
-        return self.__nome
+        return self._Ferramentas__nome
 
     @property
     def descricao(self):
-        return self.__descricao
+        return self._Ferramentas__descricao
 
     @property
     def dano(self):
@@ -41,8 +42,6 @@ class FerramentasAtaque(Ferramentas):
 class FerramentasDefesa(Ferramentas):
     def __init__(self, nome, descricao, defesa):
         super().__init__(nome, descricao)
-        self.__nome = nome
-        self.__descricao = descricao
         self.__defesa = defesa
 
     def usar(self):
@@ -50,11 +49,11 @@ class FerramentasDefesa(Ferramentas):
 
     @property
     def nome(self):
-        return self.__nome
+        return self._Ferramentas__nome
 
     @property
     def descricao(self):
-        return self.__descricao
+        return self._Ferramentas__descricao
 
     @property
     def defesa(self):
@@ -66,8 +65,6 @@ class FerramentasDefesa(Ferramentas):
 class FerramentasBruta(Ferramentas):
     def __init__(self, nome, descricao, dano, danoSigilo):
         super().__init__(nome, descricao)
-        self.__nome = nome
-        self.__descricao = descricao
         self.__dano = dano
         self.__danoSigilo = danoSigilo
 
@@ -76,11 +73,11 @@ class FerramentasBruta(Ferramentas):
 
     @property
     def nome(self):
-        return self.__nome
+        return self._Ferramentas__nome
 
     @property
     def descricao(self):
-        return self.__descricao
+        return self._Ferramentas__descricao
 
     @property
     def dano(self):
