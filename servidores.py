@@ -4,7 +4,7 @@ class VidaMixin:
     def _iniciar_vida(self, vida):
         self.__vida = vida
         self.__vida_max = vida
-
+        
     @property
     def vida(self):
         return self.__vida
