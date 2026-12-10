@@ -1,4 +1,4 @@
-from ferramentas import FerramentasAtaque, FerramentasDefesa, FerramentasBruta
+from Ferramentas import FerramentasAtaque, FerramentasDefesa, FerramentasBruta
 def criar_catalogo():
     # Devolve a lista de todas as ferramentas, na ordem em que aparecem na tela
     return [

@@ -5,7 +5,7 @@ from batalha import Batalha
 from catalogo import criar_catalogo
 from config import (AMBAR, AZUL, BRANCO, CINZA, FASES, LARANJA, LARGURA, PAINEL,
                     TIMES, VERDE, VERDE_ESCURO, VERMELHO)
-from ferramentas import FerramentasBruta, FerramentasDefesa
+from Ferramentas import FerramentasBruta, FerramentasDefesa
 from interface import (MenuVertical, Tela, criar_fonte, desenhar_painel, escrever,
                        quebrar_texto)
 
@@ -186,7 +186,7 @@ class TelaBatalha(Tela):
             popup["t"] += dt
         self.__popups = [p for p in self.__popups if p["t"] < self.DURACAO_POPUP]
 
-    # ------------------------------------------------------------ desenho
+    # desenho
 
     def desenhar(self, tela):
         self._desenhar_cabecalho(tela)
