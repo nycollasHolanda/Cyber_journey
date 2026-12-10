@@ -104,15 +104,3 @@ class FerramentasBruta(Ferramentas):
     def dadosDaFerramenta(self):
         return [self.nome, self.descricao, self.dano, self.danoSigilo]
 
-
-# ÁREA DE TESTES
-
-sqlmap = FerramentasAtaque("SQLMap", "Detecta e explora as falhas de injeção de SQL.", 15, 15)
-print(sqlmap.dadosDaFerramenta())
-
-veracrypt = FerramentasDefesa("VeraCrypt", "Criptografa tudo, diminui a chance de vazamento de dados.", 20, 15)
-print(veracrypt.usar())
-print(veracrypt.dadosDaFerramenta())
-
-metasploit = FerramentasBruta("MetaSploit", "Encontra vunerabilidades em sistemas, redes e aplicações.", 30, 25)
-print(metasploit.dadosDaFerramenta())
