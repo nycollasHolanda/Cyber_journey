@@ -95,13 +95,12 @@ class Batalha:
         if self.hackeado or self.descoberto:
             self.__etapa = self.FIM
         else:
-            self.__reacao_atual = self.__reacoes[0]
+            self.__reacao_atual = self.__reacoes[self.__respondidas]
             self.__etapa = self.RESPONDENDO_QUIZ
         return mensagem
 
-    def __aplicar_ferramenta(self, ferramenta):
-        # ver os valores da ferramenta e move a barra de vida
-        texto = ferramenta.usar()
+    def prever_ferramenta(self, ferramenta):
+        # devolve (avanço, ruído) que a ferramenta causaria com este personagem
         ruido = self.__personagem.calcular_ruido(ferramenta.danoSigilo)
 
         if hasattr(ferramenta, "dano"):
@@ -110,6 +109,12 @@ class Batalha:
             avanco = ferramenta.defesa
         else:
             avanco = 0
+        return avanco, ruido
+
+    def __aplicar_ferramenta(self, ferramenta):
+        # ver os valores da ferramenta e move a barra de vida
+        texto = ferramenta.usar()
+        avanco, ruido = self.prever_ferramenta(ferramenta)
 
         self.aplicar_efeito(avanco=avanco, ruido=ruido)
         return f"{texto} Avanço: {avanco:.0f} | Ruído: {ruido:.0f}"
@@ -128,7 +133,9 @@ class Batalha:
             self.__reacao_atual = None
             self.__etapa = self.FIM
         else:
-            self.__reacao_atual = self.__reacoes[self.__respondidas]
+            # turno seguinte: o jogador escolhe outra ferramenta
+            self.__reacao_atual = None
+            self.__etapa = self.ESCOLHENDO_FERRAMENTA
         return acertou
 
     def __exigir_etapa(self, etapa, mensagem):
