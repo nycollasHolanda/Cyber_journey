@@ -1,0 +1,65 @@
+Diário de inteligência Artificial
+
+Aluno: Paulo Cavalcante Vieira Júnior
+Projeto: Cyber_journey
+
+ENTRADA 1
+Data e hora: 29/09/2026 as 15:43
+Ferramenta e modelo: ChatGPT
+Prompt literal: “Como utilizar herança para criar diferentes tipos de inimigos com o pygame?”
+Resposta resumido: A IA explicou que a herança pode ser utilizada para criar diferentes tipos de inimigos a partir de uma classe principal. Essa classe pode possuir características e comportamentos comuns, como vida, velocidade e movimentação. As classes filhas podem herdar essas características e implementar comportamentos específicos para cada tipo de inimigo. Dessa forma, é possível reutilizar código e organizar melhor o projeto.
+O que entendi: Entendi que posso criar uma classe principal para representar os inimigos e utilizar herança para criar outros tipos com características diferentes, sem precisar repetir todo o código.
+O que mudei no código: Nenhuma alteração no código foi informada até o momento. 
+O que descartei e por que: Era uma das primeira ideias por isso não descartei nada.
+
+ENTRADA 2
+Data e hora: 29/09/2026 as 15:58
+Ferramenta e modelo: ChatGPT
+Prompt literal: “Qual é a melhor maneira de estruturar um projeto pygame?”
+Resposta resumido: A IA explicou que uma boa maneira de organizar um projeto Pygame é separar o código em diferentes arquivos e pastas, de acordo com suas responsabilidades. Por exemplo, criar arquivos para as classes dos personagens, inimigos, configurações, telas e funcionamento principal do jogo. Também foi explicado que essa organização facilita a manutenção, a leitura e a compreensão do código.
+O que entendi: Entendi que não é recomendado colocar todo o código do jogo em um único arquivo. Separar as funcionalidades ajuda a manter o projeto mais organizado e facilita encontrar e corrigir possíveis erros.
+O que mudei no código: Nenhuma alteração, tava vendo os primeiro conceitos.
+O que descartei e por que: Não mudei nada no código.
+
+ENTRADA 3
+Data e hora: 03/12/2026 as 19:35
+Ferramenta e modelo: Claude
+Prompt literal: “Ideias de como fazer uma barra de vida única que funciona como um cabo de guerra, se for pra um lado o jogador ganha e se for para o outro o inimigo ganha”
+Resposta resumida: A IA explicou que é possível criar uma barra única que funciona como uma disputa entre o jogador e o inimigo. A barra possui um valor que pode aumentar ou diminuir conforme as ações que acontecem durante o jogo. Quando o valor se aproxima de um dos extremos, significa que um dos lados está ganhando. Também é possível estabelecer limites para determinar quando o jogador ou o inimigo vence.
+O que entendi: Entendi que posso utilizar uma única variável para controlar o progresso da disputa entre o jogador e o inimigo. Dependendo das ações realizadas durante o jogo, esse valor aumenta ou diminui, movimentando a barra para um dos lados até determinar o vencedor.
+O que mudei no código: Subistitui dois atributos, que era o de ruído e vida, por apenas um que aumenta com os ataque e se chegar no máximo é vitória e que diminui com os ruídos.
+O que descartei e por que: Descartei a ideia antiga de duas barras de vida, pois acho mais interesante ser como se fosse um cabo de guerra.
+
+ENTRADA 4
+Data e hora: 06/12/2026 18:20
+Ferramenta e modelo: Claude
+Prompt literal: “Como alterar o tamanho de uma imagem e do cenario que vai acontecer o jogo no pygame?”
+Resposta resumido: A IA explicou que o Pygame possui funções para alterar o tamanho das imagens, como pygame.transform.scale() e pygame.transform.smoothscale(). Também explicou que o tamanho da janela do jogo pode ser definido utilizando pygame.display.set_mode(). Dessa forma, é possível ajustar as imagens e configurar a resolução da tela para adaptar o cenário ao tamanho desejado.
+O que entendi: Entendi que posso modificar o tamanho das imagens utilizando as funções de transformação do Pygame e também definir o tamanho da janela onde o jogo será exibido. Isso permite ajustar os elementos visuais para que se encaixem melhor no cenário.
+O que mudei no código: Não mudei nada, pois estava apenas pesquisando para começar o código
+O que descartei e por que: Não descartei nada, pois ainda estava aprendendo a usar a ferramenta.
+
+ENTRADA 5
+Data e hora: 06/12/2026 18:45
+Ferramenta e modelo: Claude
+Prompt literal: “Como detectar quando uma tecla é pressionada no pygame?”
+Resposta resumido: A IA explicou que o Pygame permite detectar o pressionamento de teclas utilizando o sistema de eventos. Um exemplo é o evento pygame.KEYDOWN, que identifica quando uma tecla é pressionada. Também existe pygame.key.get_pressed(), que permite verificar continuamente quais teclas estão sendo mantidas pressionadas. Essas ferramentas podem ser utilizadas para controlar os movimentos e as ações dos personagens durante o jogo.
+O que entendi: Entendi que o Pygame possui maneiras diferentes de identificar o uso do teclado. Posso utilizar o KEYDOWN para detectar quando uma tecla é pressionada e o get_pressed() para verificar se ela continua pressionada, permitindo controlar melhor os movimentos do personagem.
+O que mudei no código: Nenhuma alteração no código foi feita até o momento
+O que descartei e por que: Não foi descartado nada.
+
+ENTRADA 6
+Data e hora: 07/12/2026 20:22
+Ferramenta e modelo: Claude
+Prompt literal: “Qual é a função de pygame.display.set_mode()?”
+Resposta resumido: A IA explicou que a função pygame.display.set_mode() é utilizada para criar a janela principal do jogo e definir suas dimensões, como largura e altura. Ela também retorna uma superfície que pode ser utilizada para desenhar os elementos visuais do jogo. É uma das funções necessárias para configurar a tela onde o jogo será exibido.
+O que entendi: Entendi que essa função é responsável por criar a janela do jogo e definir o tamanho da tela. Também compreendi que é por meio da superfície retornada por ela que os elementos visuais podem ser desenhados.
+O que mudei no código: Essa pesquisa foi feita para tirar dúvidas e não teve mudanças.
+O que descartei e por que: Não descartei nada.
+
+ENTRADA 7
+Data e hora: 07/12/2026 22:48
+Ferramenta e modelo: ChatGPT
+Prompt literal: “Faça a imagem que represente um servidor_web, servidor_banco e servidor_arquivo e uma imagem de um hacker de casaco azul escuro, faça tudo inspirado em undertale e pixelado”
+Resposta: (O chat gerou as imagens pedidas)
+O que mudei no código: Coloquei as imagens.

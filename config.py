@@ -1,23 +1,38 @@
-"""Constantes e configurações do Cyber_Journey."""
-from servidores import ServidorArquivos, ServidorBanco, ServidorWeb
-from time_personagem import BlueTeam, PurpleTeam, RedTeam
+# Configurações visuais do Cyber_journey: tamanhos, cores e CAMINHOS DAS IMAGENS.
+LARGURA = 640
+ALTURA = 480
+FPS = 60
+TITULO_JANELA = "CYBER_JOURNEY"
 
-LARGURA, ALTURA, FPS = 960, 600, 60
+IMAGENS = {
+    "hacker":            "assets/hacker.png",
+    "servidor_web":      "assets/servidor_web.png",
+    "servidor_arquivos": "assets/servidor_arquivos.png",
+    "servidor_banco":    "assets/servidor_banco.png",
+}
 
-FUNDO = (8, 12, 10)
-PAINEL = (14, 24, 20)
-VERDE = (0, 255, 120)
-VERDE_ESCURO = (0, 110, 55)
-BRANCO = (230, 240, 235)
-CINZA = (130, 150, 140)
-VERMELHO = (255, 70, 80)
-AZUL = (70, 150, 255)
+# o jogo usa uma fonte monoespaçada do sistema.
+FONTE_ARQUIVO = None
+
+# Tamanhos de texto
+TAM_PEQUENA = 14
+TAM_NORMAL = 16
+TAM_MEDIA = 24
+TAM_TITULO = 48
+
+# Cores
+PRETO = (0, 0, 0)
+BRANCO = (255, 255, 255)
+AMARELO = (255, 255, 0)
+VERMELHO = (255, 0, 0)
+VERMELHO_CLARO = (255, 90, 90)
+VERDE = (0, 255, 70)
+CINZA = (130, 130, 130)
+LARANJA = (255, 160, 0)
+AZUL = (80, 150, 255)
 ROXO = (190, 100, 255)
-LARANJA = (255, 130, 80)
-AMBAR = (255, 200, 60)
 
-# (classe do time, cor usada na interface)
-TIMES = [(RedTeam, VERMELHO), (BlueTeam, AZUL), (PurpleTeam, ROXO)]
-
-# Um servidor por fase (fase 1 = primeira posição)
-FASES = [ServidorWeb, ServidorArquivos, ServidorBanco]
+# Cores para pintar a imagem do hacker conforme o time (multiplicam a cor original)
+TINTA_RED = (255, 140, 140)
+TINTA_BLUE = (140, 180, 255)
+TINTA_PURPLE = (210, 150, 255)

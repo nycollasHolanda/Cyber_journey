@@ -1,0 +1,286 @@
+Data Hora: 16:52 06/12/2026
+
+Ferramenta: Chat GPT
+Prompt:faça um guia de manuias do pygame, com as funcionalidades para construir uma tela simples , e um jogo que funciona em turnos. faça em pdf, e coloque link de videos no yuotube para o seu funcionamento
+
+1. O que é Pygame?
+Pygame é uma biblioteca Python usada para criar jogos e aplicações 2D. Ela oferece ferramentas para
+abrir janelas, desenhar formas, mostrar imagens e textos, receber teclado e mouse, controlar o tempo e
+reproduzir sons.
+A ideia central é simples: o programa abre uma janela e executa repetidamente um loop principal. Em
+cada repetição, ele verifica os eventos, atualiza o estado do jogo e desenha a tela.
+Instalação
+No terminal ou Prompt de Comando:
+python -m pip install pygame
+Para testar a instalação, execute:
+python -m pygame.examples.aliens
+python -m pygame.examples.aliens
+Se o comando python não funcionar no seu computador, tente python3. Evite salvar seu arquivo com o
+nome pygame.py, pois isso pode impedir a importação correta da biblioteca.
+
+2. Funcionalidades essenciais
+Recurso Para que serve Exemplo
+pygame.init() Inicializa os módulos do Pygame. pygame.init()
+display.set_mode() Cria a janela e a superfície de desenho. pygame.display.set_mode((800, 600))
+display.set_caption(
+)
+Define o título da janela. pygame.display.set_caption('Meu jogo')
+event.get() Lê eventos do sistema, teclado e mouse. for event in pygame.event.get():
+QUIT Identifica o pedido de fechar a janela. event.type == pygame.QUIT
+screen.fill() Preenche a tela com uma cor. screen.fill((25, 30, 45))
+pygame.draw Desenha retângulos, círculos e linhas. pygame.draw.rect(...)
+pygame.font Cria e renderiza textos. font.render('Olá', True, branco)
+screen.blit() Desenha uma imagem ou texto na tela. screen.blit(texto, (20, 20))
+display.flip() Apresenta o quadro desenhado. pygame.display.flip()
+Clock.tick() Limita a taxa de quadros por segundo. clock.tick(60)
+
+3. Criando uma tela simples
+O exemplo abaixo abre uma janela de 800 por 600 pixels, pinta o fundo, desenha um retângulo e
+mostra uma mensagem. Feche a janela pelo botão X.
+Arquivo: tela_simples.py
+import pygame
+pygame.init()
+LARGURA, ALTURA = 800, 600
+tela = pygame.display.set_mode((LARGURA, ALTURA))
+pygame.display.set_caption("Minha primeira tela")
+relogio = pygame.time.Clock()
+fonte = pygame.font.Font(None, 42)
+Manual prático de Pygame Página 3
+executando = True
+while executando:
+ # 1. Eventos
+ for evento in pygame.event.get():
+ if evento.type == pygame.QUIT:
+ executando = False
+ # 2. Atualização (neste exemplo, não há movimento)
+ # 3. Desenho
+ tela.fill((25, 35, 55))
+ pygame.draw.rect(tela, (50, 170, 120), (300, 220, 200, 100))
+ texto = fonte.render("Olá, Pygame!", True, (255, 255, 255))
+ tela.blit(texto, (315, 350))
+ pygame.display.flip()
+ relogio.tick(60)
+pygame.quit()
+Entendendo as coordenadas
+A posição (0, 0) fica no canto superior esquerdo. O eixo X cresce para a direita e o eixo Y cresce para
+baixo. Assim, (400, 300) é aproximadamente o centro de uma janela de 800 × 600.
+Cores RGB
+Uma cor pode ser representada por uma tupla (vermelho, verde, azul), com cada componente entre 0 e
+255. Exemplos: (255, 0, 0) é vermelho; (0, 255, 0) é verde; (0, 0, 255) é azul; (255, 255, 255) é branco.
+
+4. Teclado, mouse, imagens e texto
+Teclado
+Detectar uma tecla pressionada:
+for evento in pygame.event.get():
+ if evento.type == pygame.KEYDOWN:
+ if evento.key == pygame.K_SPACE:
+ print("Espaço pressionado")
+ elif evento.key == pygame.K_ESCAPE:
+ executando = False
+Use KEYDOWN para reagir ao instante em que uma tecla é pressionada. Para movimento contínuo,
+consulte pygame.key.get_pressed() dentro do loop.
+Mouse
+Detectar clique do botão esquerdo:
+for evento in pygame.event.get():
+ if evento.type == pygame.MOUSEBUTTONDOWN:
+ if evento.button == 1:
+ posicao = evento.pos
+ print("Clique em:", posicao)
+Para criar um botão simples, desenhe um retângulo e verifique se a posição do clique está dentro dele
+usando pygame.Rect e collidepoint().
+Texto
+Criar e desenhar um texto:
+fonte = pygame.font.Font(None, 36)
+imagem_texto = fonte.render("Vida: 100", True, (255, 255, 255))
+tela.blit(imagem_texto, (20, 20))
+Imagens
+Carregar uma imagem:
+personagem = pygame.image.load("personagem.png").convert_alpha()
+personagem = pygame.transform.scale(personagem, (80, 80))
+Manual prático de Pygame Página 4
+tela.blit(personagem, (100, 200))
+Deixe a imagem na pasta correta do projeto. convert_alpha() preserva a transparência de arquivos
+que possuem canal alfa.
+
+5. Como funciona um jogo por turnos?
+Em um jogo por turnos, os participantes agem alternadamente. Diferente de um jogo de ação contínua,
+o jogo só muda de turno quando uma ação válida é realizada.
+• Estado: informações atuais, como vida, jogador ativo e resultado da partida.
+• Jogador ativo: identifica quem pode agir agora.
+• Ação: ataque, defesa, uso de item ou outra escolha.
+• Regra: valida se a ação pode ser realizada e aplica seus efeitos.
+• Troca de turno: passa a vez para o outro jogador se a partida ainda não terminou.
+• Fim da partida: acontece quando uma condição de vitória ou derrota é alcançada.
+Fluxo básico
+1 Mostrar a tela e o jogador da vez
+2 Esperar uma ação do jogador
+3 Verificar se a ação é válida
+4 Aplicar o efeito da ação
+5 Verificar vitória ou derrota
+6 Se ninguém venceu, trocar o turno
+
+6. Exemplo completo: combate por turnos
+Este protótipo permite que dois jogadores ataquem um ao outro. Cada jogador começa com 100 pontos
+de vida. O botão de ataque aplica dano e alterna o turno. Quando a vida de alguém chega a zero, a
+partida termina. O exemplo usa um retângulo como botão para manter o código focado na lógica.
+Arquivo: combate_turnos.py
+import pygame
+pygame.init()
+LARGURA, ALTURA = 800, 500
+tela = pygame.display.set_mode((LARGURA, ALTURA))
+pygame.display.set_caption("Combate por turnos")
+relogio = pygame.time.Clock()
+fonte = pygame.font.Font(None, 36)
+fonte_grande = pygame.font.Font(None, 48)
+BRANCO = (255, 255, 255)
+FUNDO = (25, 35, 55)
+VERDE = (50, 170, 120)
+CINZA = (80, 90, 105)
+vida = [100, 100]
+jogador_atual = 0
+dano = 20
+fim_de_jogo = False
+mensagem = "Clique em ATACAR para começar"
+botao = pygame.Rect(300, 350, 200, 70)
+executando = True
+def desenhar_texto(texto, fonte_usada, cor, x, y):
+ imagem = fonte_usada.render(texto, True, cor)
+Manual prático de Pygame Página 5
+ tela.blit(imagem, (x, y))
+def atacar():
+ global jogador_atual, fim_de_jogo, mensagem
+ alvo = 1 - jogador_atual
+ vida[alvo] = max(0, vida[alvo] - dano)
+ mensagem = f"Jogador {jogador_atual + 1} atacou!"
+ if vida[alvo] <= 0:
+ fim_de_jogo = True
+ mensagem = f"Jogador {jogador_atual + 1} venceu!"
+ else:
+ jogador_atual = alvo
+while executando:
+ for evento in pygame.event.get():
+ if evento.type == pygame.QUIT:
+ executando = False
+ if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
+ if botao.collidepoint(evento.pos) and not fim_de_jogo:
+ atacar()
+ if evento.type == pygame.KEYDOWN:
+ if evento.key == pygame.K_ESCAPE:
+ executando = False
+ tela.fill(FUNDO)
+ desenhar_texto("COMBATE POR TURNOS", fonte_grande, BRANCO, 220, 40)
+ desenhar_texto(f"Jogador 1 - Vida: {vida[0]}", fonte, BRANCO, 90, 150)
+ desenhar_texto(f"Jogador 2 - Vida: {vida[1]}", fonte, BRANCO, 450, 150)
+ if not fim_de_jogo:
+ desenhar_texto(f"Vez do Jogador {jogador_atual + 1}",
+ fonte, VERDE, 290, 250)
+ pygame.draw.rect(tela, VERDE, botao, border_radius=10)
+ desenhar_texto("ATACAR", fonte, BRANCO, 350, 370)
+ else:
+ desenhar_texto("FIM DE JOGO", fonte_grande, VERDE, 300, 260)
+ desenhar_texto(mensagem, fonte, BRANCO, 220, 450)
+ pygame.display.flip()
+ relogio.tick(60)
+pygame.quit()
+Como a lógica funciona?
+• vida = [100, 100] guarda a vida dos dois jogadores.
+• jogador_atual vale 0 para o Jogador 1 e 1 para o Jogador 2.
+• alvo = 1 - jogador_atual escolhe o adversário.
+• max(0, vida[alvo] - dano) impede que a vida fique negativa.
+• collidepoint() verifica se o clique ocorreu dentro do botão.
+• A variável fim_de_jogo bloqueia novos ataques depois da vitória.
+Como executar: salve o código como combate_turnos.py e rode python combate_turnos.py no
+terminal, na pasta do arquivo.
+
+7. Melhorias para transformar o exemplo em um
+jogo
+• Botões separados: criar opções de atacar, defender, usar item e passar a vez.
+• Defesa: guardar um estado de proteção e reduzir o próximo dano recebido.
+Manual prático de Pygame Página 6
+• Itens: criar uma quantidade limitada de poções e restaurar vida.
+• Personagens: armazenar vida, dano e nome em dicionários ou classes.
+• Interface: desenhar barras de vida com retângulos proporcionais aos pontos restantes.
+• Reiniciar: criar uma função que restaure vida, turno e estado de vitória.
+• Organização: separar o projeto em arquivos para telas, regras e dados, sem duplicar o loop principal.
+Dica importante: separe regras e desenho
+A função de ataque deve alterar os dados do jogo. A parte de desenho apenas lê esses dados e mostra
+o resultado. Essa separação facilita corrigir erros e criar novas telas, como menu, seleção de
+personagens, vitória e derrota.
+
+8. Erros comuns e como resolver
+Problema Possível solução
+A janela fecha imediatamente. Execute o arquivo pelo terminal e verifique mensagens de erro.
+A janela fica 'Não respondendo'. Leia os eventos com pygame.event.get() em todas as voltas do loop.
+O texto não aparece. Use font.render() e depois screen.blit().
+O desenho deixa rastros. Limpe a tela com screen.fill() antes de desenhar o novo quadro.
+A imagem não carrega. Confira o nome, extensão e caminho do arquivo.
+O turno muda sem querer. Altere o jogador ativo somente depois de uma ação válida.
+O jogador ataca após o fim. Verifique fim_de_jogo antes de executar a ação.
+
+9. Vídeos e materiais para continuar estudando
+Os links abaixo abrem vídeos específicos ou uma busca do YouTube com aulas relacionadas. A
+disponibilidade dos vídeos pode mudar.
+1. Aula completa de Pygame em português — Hashtag Programação
+Assistir no YouTube
+Aborda instalação, criação da tela, elementos, loop, movimentação, regras e pontuação.
+2. Busca: Pygame jogo por turnos em Python
+Ver resultados no YouTube
+Use para encontrar exemplos de combate, alternância de jogadores e menus de ações.
+3. Busca: botões e interface gráfica com Pygame
+Ver resultados no YouTube
+Ajuda a transformar retângulos clicáveis em menus e botões.
+4. Busca: Pygame eventos, teclado e mouse
+Ver resultados no YouTube
+Reforça a leitura de eventos e os controles da janela.
+Documentação oficial
+Documentação oficial do Pygame — referência para display, eventos, desenho, fontes, imagens,
+teclado, mouse e tempo.
+Tutorial: primeiros passos com Pygame — instalação, primeira janela e loop principal.
+Tutorial: game loop — eventos, atualização, desenho e controle de FPS.
+Manual prático de Pygame Página 7
+10. Roteiro de prática
+• Abra uma janela e altere tamanho, título e cor de fundo.
+• Desenhe dois personagens com retângulos ou imagens.
+• Mostre a vida dos dois jogadores usando texto.
+• Crie um botão de ataque e detecte o clique.
+• Faça a ação diminuir a vida do adversário.
+• Alterne o jogador ativo somente quando a ação for válida.
+• Impeça ações depois da vitória e mostre uma mensagem final.
+• Adicione defesa, itens e uma opção de reiniciar.
+Resumo: para uma tela simples, os recursos mais importantes são display, event, draw, font e
+time.Clock. Para um jogo por turnos, acrescente variáveis de estado, funções de ação, validação de
+regras e alternância controlada do jogador.
+
+
+
+
+
+Data Hora: 08/12/2026 
+
+Ferramenta: Chat GPT
+
+Prompt: crie o diario de ia em texto para criar essas perguntas
+
+As perguntas das três fases do jogo Cyber Journey foram organizadas em estruturas da função `Reacao`, abordando situações relacionadas à segurança da informação.
+
+Fase 1 — Servidor Web
+
+A pergunta apresenta uma situação em que o usuário digita uma aspa simples no campo de login e o site exibe um erro do banco de dados. As alternativas permitem identificar uma possível vulnerabilidade de SQL Injection.
+
+Fase 2 — Servidor de Arquivos**
+
+A primeira pergunta aborda o acesso a documentos internos sem autenticação, trabalhando o conceito de permissões de acesso mal configuradas.
+
+A segunda pergunta apresenta uma conta de administrador com senha fraca e alternativas relacionadas às ferramentas de segurança.
+
+Fase 3 — Servidor de Banco de Dados**
+
+A primeira pergunta aborda tentativas ilimitadas de login e a possibilidade de ataque de força bruta.
+
+A segunda apresenta o bloqueio de um IP após várias tentativas e pergunta qual seria a reação adequada.
+
+A terceira trata dos registros de tentativas de acesso nos logs do servidor.
+
+As perguntas foram estruturadas com texto, alternativas, índice da resposta correta, dano, ruído e identificação da fraqueza explorada. Esses elementos são utilizados pelo jogo para relacionar as respostas às situações de segurança da informação.
+
+Verificação: conferir se as perguntas, alternativas, índices das respostas corretas e valores definidos correspondem ao código do projeto.
