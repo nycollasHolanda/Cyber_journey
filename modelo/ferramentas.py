@@ -1,9 +1,6 @@
-
 from abc import ABC, abstractmethod
 
-
 # CLASSES FERRAMENTAS
-
 class Ferramentas(ABC):
     def __init__(self, nome, descricao):
         """Inicializa os dados básicos de uma ferramenta."""
@@ -127,4 +124,3 @@ class FerramentasBruta(Ferramentas):
     def dadosDaFerramenta(self):
         """Retorna os dados da ferramenta para exibição no catálogo."""
         return [self.nome, self.descricao, self.dano, self.danoSigilo]
-
