@@ -1,11 +1,11 @@
 """Tela de batalha (ferramentas + perguntas) e tela de resultado."""
 import pygame
 
-from batalha import Batalha
-from catalogo import criar_catalogo
-from config import (AMBAR, AZUL, BRANCO, CINZA, FASES, LARANJA, LARGURA, PAINEL,
+from modelo.batalha import Batalha
+from modelo.catalogo import criar_catalogo
+from interface.config import (AMBAR, AZUL, BRANCO, CINZA, FASES, LARANJA, LARGURA, PAINEL,
                     TIMES, VERDE, VERDE_ESCURO, VERMELHO)
-from ferramentas import FerramentasBruta, FerramentasDefesa
+from modelo.ferramentas import FerramentasBruta, FerramentasDefesa
 from interface import (MenuVertical, Tela, criar_fonte, desenhar_painel, escrever,
                        quebrar_texto)
 

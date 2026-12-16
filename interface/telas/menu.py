@@ -1,11 +1,10 @@
 """Telas de menu: início, criação do personagem e escolha do alvo."""
 import pygame
 
-from batalha import Batalha
-from config import (ALTURA, BRANCO, CINZA, FASES, LARGURA, TIMES, VERDE, VERDE_ESCURO)
+from modelo.batalha import Batalha
+from interface.config import (ALTURA, BRANCO, CINZA, FASES, LARGURA, TIMES, VERDE, VERDE_ESCURO)
 from interface import (Botao, MenuVertical, Tela, criar_fonte, desenhar_painel,
                        escrever, quebrar_texto, retangulos_cartoes)
-
 
 class TelaMenuPrincipal(Tela):
     def __init__(self, jogo):

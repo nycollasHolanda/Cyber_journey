@@ -1,4 +1,4 @@
-from jogo import Jogo
+from interface.jogo import Jogo
 
 if __name__ == "__main__":
     Jogo().executar()

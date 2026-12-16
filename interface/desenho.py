@@ -1,5 +1,5 @@
 import pygame
-import config
+import interface.config as config
 
 # Desenho do coração em pixels
 CORACAO = [

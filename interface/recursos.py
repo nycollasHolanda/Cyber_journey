@@ -1,7 +1,7 @@
 # Carrega e guarda fontes e imagens para não recarregar a cada quadro
 import os
 import pygame
-import config
+import interface.config as config
 
 PASTA_DO_JOGO = os.path.dirname(os.path.abspath(__file__))
 

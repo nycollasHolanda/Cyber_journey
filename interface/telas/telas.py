@@ -2,12 +2,12 @@
 import random
 import pygame
 
-import config
-from desenho import (desenhar_caixa, desenhar_coracao, desenhar_texto, desenhar_barra, desenhar_imagem, quebrar_texto, TextoDigitado)
-from batalha import Batalha
-from reacao import reacoes_da_fase
-from ferramentas import FerramentasDefesa, FerramentasBruta
-from personagem import RedTeam, BlueTeam, PurpleTeam
+import interface.config as config
+from interface.desenho import (desenhar_caixa, desenhar_coracao, desenhar_texto, desenhar_barra, desenhar_imagem, quebrar_texto, TextoDigitado)
+from modelo.batalha import Batalha
+from modelo.reacao import reacoes_da_fase
+from modelo.ferramentas import FerramentasDefesa, FerramentasBruta
+from modelo.personagem import RedTeam, BlueTeam, PurpleTeam
 
 
 # Controles:

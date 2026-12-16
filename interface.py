@@ -5,7 +5,7 @@ from functools import lru_cache
 
 import pygame
 
-from config import (ALTURA, BRANCO, CINZA, LARGURA, PAINEL, VERDE, VERDE_ESCURO)
+from interface.config import (ALTURA, BRANCO, CINZA, LARGURA, PAINEL, VERDE, VERDE_ESCURO)
 
 
 @lru_cache(maxsize=None)

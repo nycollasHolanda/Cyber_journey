@@ -1,9 +1,6 @@
-
 from abc import ABC, abstractmethod
 
-
 # CLASSES FERRAMENTAS
-
 class Ferramentas(ABC):
     def __init__(self, nome, descricao):
         """Inicializa os dados básicos de uma ferramenta."""
