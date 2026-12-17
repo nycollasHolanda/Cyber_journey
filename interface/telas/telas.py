@@ -8,6 +8,7 @@ from modelo.batalha import Batalha
 from modelo.reacao import reacoes_da_fase
 from modelo.ferramentas import FerramentasDefesa, FerramentasBruta
 from modelo.personagem import RedTeam, BlueTeam, PurpleTeam
+from abc import ABC, abstractmethod
 
 
 # Controles:
@@ -157,11 +158,12 @@ class ListaOpcoes:
 
 # Tela base:
 
-class Tela:
+class Tela(ABC):
     def __init__(self, jogo):
         """Inicializa a tela e armazena a referência ao jogo."""
         self._jogo = jogo
 
+    @abstractmethod
     def handle_events(self, eventos):
         """Processa os eventos recebidos pela tela e executa as ações correspondentes."""
         pass
@@ -170,6 +172,7 @@ class Tela:
         """Atualiza o estado da tela conforme o tempo decorrido."""
         pass
 
+    @abstractmethod
     def draw(self, tela):
         """Desenha os elementos visuais da tela."""
         pass
