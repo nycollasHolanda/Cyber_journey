@@ -5,7 +5,12 @@ from interface.recursos import Recursos
 from modelo.catalogo import criar_catalogo
 from modelo.personagem import Personagem
 from modelo.servidores import ServidorWeb, ServidorArquivos, ServidorBanco
-from interface.telas.telas import (TelaMenu, TelaSelecaoTime, TelaCatalogo, TelaBatalha, TelaFim, tinta_do_time)
+from interface.telas.telas import tinta_do_time
+from interface.telas.menu import TelaMenu
+from interface.telas.selecaoDeTime import TelaSelecaoTime
+from interface.telas.catalogo import TelaCatalogo
+from interface.telas.batalha import TelaBatalha
+from interface.telas.final import TelaFim
 
 #chama as imagens
 FASES = [
