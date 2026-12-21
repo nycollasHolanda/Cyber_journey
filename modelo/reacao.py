@@ -52,7 +52,7 @@ class Reacao:
         
         """Processa a resposta do jogador e aplica seus efeitos na batalha."""
         if self.verificar(indice):
-            batalha.aplicar_efeito(avanco=personagem.calcular_dano(self.__dano))
+            batalha.aplicar_efeito(dano_servidor=personagem.calcular_dano(self.__dano), fraqueza=self.__fraqueza)
             return True
         batalha.aplicar_efeito(ruido=personagem.calcular_ruido(self.__ruido))
         return False

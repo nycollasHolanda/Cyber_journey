@@ -49,36 +49,51 @@ class VulnerabilidadeMixin:
 #Servidor Base
 
 class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
-    def __init__(self, nome, defesa, vulnerabilidades=(), reacoes=1):
-        """Inicializa um servidor com nome, defesa, vulnerabilidades e reações."""
+    def __init__(self, nome, defesa, vida=100, vulnerabilidades=(), reacoes=1):
         if reacoes < 1:
             raise ValueError("O servidor precisa reagir pelo menos 1 vez por turno.")
         self.__nome = nome
+        self.__vida_maxima = vida
+        self.__vida = vida
         self.__reacoes = reacoes
         self._iniciar_defesa(defesa)
         self._iniciar_vulnerabilidades(vulnerabilidades)
 
     @property
     def nome(self):
-        """Retorna o nome definido para o objeto."""
         return self.__nome
 
     @property
+    def vida(self):
+        return self.__vida
+
+    @property
+    def vida_maxima(self):
+        return self.__vida_maxima
+
+    @property
+    def derrotado(self):
+        return self.__vida <= 0
+
+    @property
     def reacoes(self):
-        """Retorna a quantidade de reações do servidor."""
         return self.__reacoes
 
     @property
     @abstractmethod
     def descricao(self):
-        """Retorna a descrição do objeto."""
         pass
 
+    def receber_dano(self, dano, fraqueza=None):
+        """Aplica bônus de vulnerabilidade e defesa; devolve o dano real causado."""
+        dano = self.aplicar_bonus_vulnerabilidade(dano, fraqueza)
+        dano = self.aplicar_defesa(dano)
+        self.__vida = max(0, self.__vida - dano)
+        return dano
+
     def status(self):
-        """Retorna um resumo do nome, da defesa e das reações do servidor."""
         return (f"{self.nome} | defesa {self.defesa} | "
                 f"reações por turno {self.reacoes}")
-
 
 # Servidores 
 

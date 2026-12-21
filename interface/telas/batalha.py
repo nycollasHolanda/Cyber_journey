@@ -2,13 +2,11 @@ import random
 import pygame
 import interface.config as config
 
-from interface.telas.telas import (Tela, ListaOpcoes, foi_confirmacao, cor_do_time, tinta_do_time,
-                                   tipo_da_ferramenta, cor_do_tipo, previa)
-from interface.desenho import (desenhar_caixa, desenhar_coracao, desenhar_texto, desenhar_barra,
-                               desenhar_imagem, quebrar_texto, TextoDigitado)
+from interface.telas.telas import (Tela, ListaOpcoes, foi_confirmacao, cor_do_time, tinta_do_time, tipo_da_ferramenta, cor_do_tipo, previa)
+from interface.desenho import (desenhar_caixa, desenhar_coracao, desenhar_texto, desenhar_barra, desenhar_imagem, quebrar_texto, TextoDigitado)
 from modelo.batalha import Batalha
 from modelo.reacao import reacoes_da_fase
-
+from modelo.personagem import Personagem
 
 # Batalha
 class TelaBatalha(Tela):
@@ -30,7 +28,8 @@ class TelaBatalha(Tela):
         self.__pergunta_atual = None
         self.__mensagem = None
 
-        self.__vida_exibida = float(Batalha.VIDA_INICIAL)  # só para animar a barra
+        self.__hacker_exibida = float(self.__batalha.vida_hacker)
+        self.__servidor_exibida = float(self.__batalha.vida_servidor)
         self.__tremor = 0.0
         self.__espera_fim = None
         self.__tempo = 0.0
@@ -63,12 +62,11 @@ class TelaBatalha(Tela):
     def update(self, dt):
         """Atualiza o estado da tela conforme o tempo decorrido."""
         self.__tempo += dt
-        alvo = self.__batalha.vida
         passo = 45 * dt
-        if self.__vida_exibida < alvo:
-            self.__vida_exibida = min(alvo, self.__vida_exibida + passo)
-        elif self.__vida_exibida > alvo:
-            self.__vida_exibida = max(alvo, self.__vida_exibida - passo)
+        self.__hacker_exibida = self.__aproximar(
+            self.__hacker_exibida, self.__batalha.vida_hacker, passo)
+        self.__servidor_exibida = self.__aproximar(
+            self.__servidor_exibida, self.__batalha.vida_servidor, passo)
         self.__tremor = max(0.0, self.__tremor - dt)
 
         if self.__mensagem is not None:
@@ -80,7 +78,9 @@ class TelaBatalha(Tela):
 
         if self.__espera_fim is not None:
             self.__espera_fim -= dt
-            if self.__espera_fim <= 0 and abs(self.__vida_exibida - alvo) < 0.5:
+            pronto = (abs(self.__hacker_exibida - self.__batalha.vida_hacker) < 0.5 and
+                      abs(self.__servidor_exibida - self.__batalha.vida_servidor) < 0.5)
+            if self.__espera_fim <= 0 and pronto:
                 self.__encerrar()
 
     def draw(self, tela):
@@ -161,32 +161,33 @@ class TelaBatalha(Tela):
         desenhar_texto(tela, time.nome, pequena, cor_do_time(time), 76, 146, centro=True)
 
         # servidor (centro), treme quando o jogador causa dano
-        deslocamento = random.randint(-3, 3) if self.__tremor > 0 else 0
-        desenhar_imagem(tela, rec, self.__chave_imagem, pygame.Rect(240 + deslocamento, 6, 160, 156))
+        # deslocamento = random.randint(-3, 3) if self.__tremor > 0 else 0
 
         # informações do servidor (direita)
-        x, y, passo = 456, 12, pequena.get_linesize()
-        desenhar_texto(tela, f"FASE {self.__indice_fase + 1} DE 3", pequena, config.CINZA, x, y)
-        y += passo + 4
-        for linha in quebrar_texto(self.__servidor.nome.upper(), pequena, 170):
-            desenhar_texto(tela, linha, pequena, config.BRANCO, x, y)
-            y += passo
-        y += 6
-        desenhar_texto(tela, "FRAQUEZAS:", pequena, config.CINZA, x, y)
-        y += passo
-        for fraqueza in sorted(self.__servidor.vulnerabilidades):
-            desenhar_texto(tela, "> " + fraqueza, pequena, config.VERDE, x, y)
-            y += passo
-        y += 6
-        desenhar_texto(tela, f"PERGUNTAS: {self.__batalha.total_perguntas}", pequena, config.CINZA, x, y)
+        x, y = 400, 12
+        desenhar_imagem(tela, rec, self.__chave_imagem, pygame.Rect(x, y, 160, 156))
+        
+        #desenhar_texto(tela, f"FASE {self.__indice_fase + 1} DE 3", pequena, config.CINZA, x, y)
+        # y += passo
+        # for linha in quebrar_texto(self.__servidor.nome.upper(), pequena, 170):
+        #     desenhar_texto(tela, linha, pequena, config.BRANCO, x, y)
+        #     y += passo
+        # y += 6
+        # desenhar_texto(tela, "FRAQUEZAS:", pequena, config.CINZA, x, y)
+        # y += passo
+        # for fraqueza in sorted(self.__servidor.vulnerabilidades):
+        #     desenhar_texto(tela, "> " + fraqueza, pequena, config.VERDE, x, y)
+        #     y += passo
+        # y += 6
+        # desenhar_texto(tela, f"PERGUNTAS: {self.__batalha.total_perguntas}", pequena, config.CINZA, x, y)
 
     def __desenhar_barra(self, tela, rec):
-        """Desenha a barra que indica o progresso da invasão."""
         pequena = rec.fonte(config.TAM_PEQUENA)
-        desenhar_texto(tela, "DESCOBERTO", pequena, config.VERMELHO_CLARO, 32, 176)
-        desenhar_texto(tela, "HACKEADO", pequena, config.VERDE, 608, 176, direita=True)
-        desenhar_barra(tela, pygame.Rect(140, 172, 360, 20), self.__vida_exibida)
-        desenhar_texto(tela, f"{round(self.__vida_exibida)}/100", pequena, config.BRANCO, 320, 194, centro=True)
+        b = self.__batalha
+        desenhar_barra(tela, pygame.Rect(24, 172, 100, 15), self.__hacker_exibida, b.vida_hacker_max)
+        desenhar_barra(tela, pygame.Rect(440, 172, 100, 15), self.__servidor_exibida, b.vida_servidor_max)
+        desenhar_texto(tela, f"{round(self.__hacker_exibida)}/{b.vida_hacker_max}", pequena, config.BRANCO, 74, 192, centro=True)
+        desenhar_texto(tela, f"{round(self.__servidor_exibida)}/{b.vida_servidor_max}", pequena, config.BRANCO, 490, 192, centro=True)
 
     def __desenhar_mensagem(self, tela, rec):
         """Desenha a mensagem atual apresentada ao jogador."""
@@ -255,3 +256,11 @@ class TelaBatalha(Tela):
             rects.append(pygame.Rect(x, y - 2, caixa.w - 32, altura + 4))
             y += altura + 6
         self.__lista_quiz.definir_rects(rects)
+
+    @staticmethod
+    def __aproximar(atual, alvo, passo):
+        if atual < alvo:
+            return min(alvo, atual + passo)
+        if atual > alvo:
+            return max(alvo, atual - passo)
+        return atual
