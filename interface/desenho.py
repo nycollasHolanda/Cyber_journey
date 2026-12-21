@@ -45,7 +45,6 @@ def desenhar_texto(tela, texto, fonte, cor, x, y, centro=False, direita=False):
     tela.blit(imagem, (x, y))
     return pygame.Rect(x, y, largura, imagem.get_height())
 
-
 def quebrar_texto(texto, fonte, largura):
     # Divide o texto em linhas que cabem na largura
     """Divide um texto em linhas que respeitam a largura disponível."""
@@ -63,18 +62,16 @@ def quebrar_texto(texto, fonte, largura):
     return linhas
 
 
-def desenhar_barra(tela, rect, valor):
+def desenhar_barra(tela, rect, valor, maximo=100):
     # Barra de 0 a 100: fundo vermelho e preenchimento amarelo
     # A marquinha branca no meio é o ponto de partida da vida
     """Desenha a barra de progresso com o valor limitado entre zero e cem."""
     rect = pygame.Rect(rect)
-    valor = max(0, min(100, valor))
+    valor = max(0, min(maximo, valor))
     tela.fill(config.VERMELHO, rect)
-    largura = int(rect.w * valor / 100)
+    largura = int(rect.w * valor / maximo)
     if largura > 0:
         tela.fill(config.AMARELO, (rect.x, rect.y, largura, rect.h))
-    tela.fill(config.BRANCO, (rect.x + rect.w // 2 - 1, rect.y - 3, 2, rect.h + 6))
-
 
 def desenhar_imagem(tela, recursos, chave, rect, tinta=None):
     # Desenha a imagem centralizada no retângulo
