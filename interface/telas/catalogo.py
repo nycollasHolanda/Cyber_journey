@@ -56,7 +56,7 @@ class TelaCatalogo(Tela):
         if hasattr(ferramenta, "dano"):
             desenhar_texto(tela, f"DANO:  {ferramenta.dano}", fonte, config.BRANCO, x, y)
         else:
-            desenhar_texto(tela, f"DEFESA: {ferramenta.defesa}", fonte, config.BRANCO, x, y)
+            desenhar_texto(tela, f"CURA: {ferramenta.defesa}", fonte, config.BRANCO, x, y)
         y += 22
         desenhar_texto(tela, f"RUÍDO: {ferramenta.danoSigilo}", fonte, config.BRANCO, x, y)
         y += 36

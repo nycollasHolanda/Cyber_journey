@@ -8,11 +8,6 @@ class Ferramentas(ABC):
         self.__descricao = descricao
 
     @abstractmethod
-    def dadosDaFerramenta(self):
-        """Retorna os dados da ferramenta para exibição no catálogo."""
-        pass
-
-    @abstractmethod
     def usar(self):
         """Executa a ação da ferramenta e retorna a mensagem correspondente."""
         pass
@@ -27,7 +22,7 @@ class FerramentasAtaque(Ferramentas):
 
     def usar(self):
         """Executa a ação da ferramenta e retorna a mensagem correspondente."""
-        return f"Usou a ferramenta de força {self.nome}."
+        return f"Usou a ferramenta de ataque {self.nome}."
 
     @property
     def nome(self):
@@ -48,11 +43,6 @@ class FerramentasAtaque(Ferramentas):
     def danoSigilo(self):
         """Retorna o nível de ruído produzido pela ferramenta."""
         return self.__danoSigilo
-
-    def dadosDaFerramenta(self):
-        """Retorna os dados da ferramenta para exibição no catálogo."""
-        return [self.nome, self.descricao, self.dano, self.danoSigilo]
-
 
 class FerramentasDefesa(Ferramentas):
     def __init__(self, nome, descricao, defesa, danoSigilo):
@@ -85,10 +75,6 @@ class FerramentasDefesa(Ferramentas):
         """Retorna o nível de ruído produzido pela ferramenta."""
         return self.__danoSigilo
 
-    def dadosDaFerramenta(self):
-        """Retorna os dados da ferramenta para exibição no catálogo."""
-        return [self.nome, self.descricao, self.defesa, self.danoSigilo]
-
 
 class FerramentasBruta(Ferramentas):
     def __init__(self, nome, descricao, dano, danoSigilo):
@@ -120,7 +106,3 @@ class FerramentasBruta(Ferramentas):
     def danoSigilo(self):
         """Retorna o nível de ruído produzido pela ferramenta."""
         return self.__danoSigilo
-
-    def dadosDaFerramenta(self):
-        """Retorna os dados da ferramenta para exibição no catálogo."""
-        return [self.nome, self.descricao, self.dano, self.danoSigilo]

@@ -66,7 +66,7 @@ def cor_do_tipo(ferramenta):
 def explicacao_do_tipo(ferramenta):
     """Retorna uma descrição do funcionamento da categoria da ferramenta."""
     if isinstance(ferramenta, FerramentasDefesa):
-        return "Defesa: avança um pouco a barra e faz pouco ruído."
+        return "Defesa: recupera a sua vida e faz pouco ruído."
     if isinstance(ferramenta, FerramentasBruta):
         return "Força bruta: dano alto, mas muito ruído."
     return "Ataque: causa dano e faz ruído."

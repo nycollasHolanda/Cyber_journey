@@ -91,10 +91,6 @@ class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
         self.__vida = max(0, self.__vida - dano)
         return dano
 
-    def status(self):
-        return (f"{self.nome} | defesa {self.defesa} | "
-                f"reações por turno {self.reacoes}")
-
 # Servidores 
 
 class ServidorWeb(Servidor):
@@ -104,7 +100,6 @@ class ServidorWeb(Servidor):
             nome="Servidor Web",
             defesa=5,
             vulnerabilidades=["sql_injection", "xss"],
-            reacoes=1,
         )
 
     @property
@@ -120,7 +115,6 @@ class ServidorArquivos(Servidor):
             nome="Servidor de Arquivos",
             defesa=8,
             vulnerabilidades=["permissao_fraca", "senha_fraca"],
-            reacoes=2,
         )
 
     @property
@@ -136,10 +130,9 @@ class ServidorBanco(Servidor):
             nome="Banco de Dados",
             defesa=12,
             vulnerabilidades=["senha_fraca"],
-            reacoes=3,
         )
 
     @property
     def descricao(self):
         """Retorna a descrição do objeto."""
-        return "Guarda os dados sensíveis: forte e reage rápido a ruído."
+        return "Guarda os dados sensíveis: o servidor mais bem defendido."

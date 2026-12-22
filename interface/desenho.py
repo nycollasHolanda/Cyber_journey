@@ -63,8 +63,6 @@ def quebrar_texto(texto, fonte, largura):
 
 
 def desenhar_barra(tela, rect, valor, maximo=100):
-    # Barra de 0 a 100: fundo vermelho e preenchimento amarelo
-    # A marquinha branca no meio é o ponto de partida da vida
     """Desenha a barra de progresso com o valor limitado entre zero e cem."""
     rect = pygame.Rect(rect)
     valor = max(0, min(maximo, valor))
