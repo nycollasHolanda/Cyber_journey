@@ -84,10 +84,14 @@ class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
     def descricao(self):
         pass
 
-    def receber_dano(self, dano, fraqueza=None):
-        """Aplica bônus de vulnerabilidade e defesa; devolve o dano real causado."""
+    def estimar_dano(self, dano, fraqueza=None):
+        """Calcula o dano que seria causado (bônus de fraqueza e defesa), sem aplicar."""
         dano = self.aplicar_bonus_vulnerabilidade(dano, fraqueza)
-        dano = self.aplicar_defesa(dano)
+        return self.aplicar_defesa(dano)
+
+    def receber_dano(self, dano, fraqueza=None):
+        """Aplica o dano e devolve o valor real causado."""
+        dano = self.estimar_dano(dano, fraqueza)
         self.__vida = max(0, self.__vida - dano)
         return dano
 

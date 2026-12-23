@@ -82,13 +82,16 @@ class Batalha:
         texto = ferramenta.usar()
         ruido = self.__personagem.calcular_ruido(ferramenta.danoSigilo)
         dano = cura = 0
+        fraqueza = None
 
         if hasattr(ferramenta, "dano"):
             dano = self.__personagem.calcular_dano(ferramenta.dano)
+            fraqueza = ferramenta.fraqueza
         elif hasattr(ferramenta, "defesa"):
             cura = ferramenta.defesa
 
-        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura)
+        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido,
+                                        cura=cura, fraqueza=fraqueza)
         if cura:
             return f"{texto} Cura: {cura:.0f} | Ruído: {ruido:.0f}"
         return f"{texto} Dano: {dano_real:.0f} | Ruído: {ruido:.0f}"
