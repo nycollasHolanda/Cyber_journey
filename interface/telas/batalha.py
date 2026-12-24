@@ -9,6 +9,7 @@ from modelo.personagem import Personagem
 
 # Batalha
 class TelaBatalha(Tela):
+    CAIXATERMINAL = pygame.Rect(160, 24, 256, 160)
     CAIXA = pygame.Rect(32, 214, 576, 254)
 
     def __init__(self, jogo, indice_fase, classe_servidor, chave_imagem):
@@ -28,9 +29,13 @@ class TelaBatalha(Tela):
         self.__tremor = 0.0
         self.__espera_fim = None
         self.__tempo = 0.0
-
+        
+        self.__mensagem = None
+        self.__log = []
+        self.__registrar(f"conectado: {self.__servidor.nome}")
+        
         self.__mostrar(f"* {self.__servidor.nome} apareceu!\n* {self.__servidor.descricao}")
-
+        
     # ciclo da tela
 
     def handle_events(self, eventos):
@@ -72,6 +77,8 @@ class TelaBatalha(Tela):
         rec = self._jogo.recursos
         self.__desenhar_topo(tela, rec)
         self.__desenhar_barra(tela, rec)
+        desenhar_caixa(tela, self.CAIXATERMINAL)
+        self.__desenhar_terminal(tela, rec)
         desenhar_caixa(tela, self.CAIXA)
         if self.__mensagem is not None:
             self.__desenhar_mensagem(tela, rec)
@@ -85,12 +92,18 @@ class TelaBatalha(Tela):
         fonte = self._jogo.recursos.fonte(config.TAM_NORMAL)
         self.__mensagem = TextoDigitado(texto, fonte, self.CAIXA.w - 32)
 
+    def __registrar(self, texto):
+        """Acrescenta uma linha ao histórico do terminal."""
+        self.__log.append(texto)
+        del self.__log[:-50]          # guarda só as últimas 50
+
     def __usar_ferramenta(self):
         """Aplica a ferramenta escolhida e apresenta o resultado ao jogador."""
         ferramenta = self.__catalogo[self.__lista_ferramentas.indice]
         texto = self.__batalha.usar_ferramenta(ferramenta)
         if hasattr(ferramenta, "dano"):
             self.__tremor = 0.4
+        self.__registrar(texto)
         self.__mostrar("* " + texto)
 
     def __avancar_mensagem(self):
@@ -145,8 +158,7 @@ class TelaBatalha(Tela):
         """Desenha a mensagem atual apresentada ao jogador."""
         self.__mensagem.desenhar(tela, self.CAIXA.x + 16, self.CAIXA.y + 14)
         if self.__mensagem.completo and int(self.__tempo * 2) % 2 == 0:
-            desenhar_texto(tela, "[Z]", rec.fonte(config.TAM_PEQUENA), config.CINZA,
-                           self.CAIXA.right - 16, self.CAIXA.bottom - 26, direita=True)
+            desenhar_texto(tela, "[Z]", rec.fonte(config.TAM_PEQUENA), config.CINZA, self.CAIXA.right - 16, self.CAIXA.bottom - 26, direita=True)
 
     def __desenhar_ferramentas(self, tela, rec):
         """Desenha as ferramentas disponíveis para a fase."""
@@ -183,6 +195,20 @@ class TelaBatalha(Tela):
         for linha in quebrar_texto(ferramenta.descricao, pequena, caixa.right - 16 - x0 - 4):
             desenhar_texto(tela, linha, pequena, config.CINZA, x0 + 4, y)
             y += pequena.get_linesize()
+            
+    def __desenhar_terminal(self, tela, rec):
+        """Desenha as últimas linhas do histórico dentro do terminal."""
+        caixa = self.CAIXATERMINAL
+        fonte = rec.fonte(config.TAM_PEQUENA)
+        passo = fonte.get_linesize()
+
+        linhas = []
+        for entrada in self.__log:
+            linhas.extend(quebrar_texto("> " + entrada, fonte, caixa.w - 24))
+
+        maximo = (caixa.h - 20) // passo
+        for i, linha in enumerate(linhas[-maximo:]):
+            desenhar_texto(tela, linha, fonte, config.VERDE, caixa.x + 12, caixa.y + 10 + i * passo)
 
     @staticmethod
     def __aproximar(atual, alvo, passo):
