@@ -90,13 +90,12 @@ class PurpleTeam(Time):
 # Personagem
 
 class Personagem:
-    def __init__(self, nome, time, vida = 50, ataque=10, defesa=10):
+    def __init__(self, nome, time, vida = 50, ataque=10):
         """Inicializa o personagem com nome, time, ataque e defesa."""
         self.__nome = nome
         self.__time = time
         self.__vida = vida
         self.__ataque = ataque
-        self.__defesa = defesa
 
     @property
     def nome(self):
@@ -117,14 +116,6 @@ class Personagem:
     def ataque(self):
         """Retorna o valor de ataque do personagem."""
         return self.__ataque
-
-    @property
-    def defesa(self):
-        """Retorna o valor de defesa do personagem ou servidor."""
-        return self.__defesa
-
-    def get_vida(self):
-        return self.__vida
 
     # Regras de jogo
 

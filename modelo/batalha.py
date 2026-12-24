@@ -1,25 +1,15 @@
-from modelo.personagem import Personagem
-from modelo.servidores import Servidor
-
+import random
 
 class Batalha:
     ESCOLHENDO_FERRAMENTA = "escolhendo_ferramenta"
-    RESPONDENDO_QUIZ = "respondendo_quiz"
     FIM = "fim"
 
-    def __init__(self, personagem, servidor, reacoes):
-        if not reacoes:
-            raise ValueError("A fase precisa de pelo menos 1 reação.")
-
+    def __init__(self, personagem, servidor):
         self.__personagem = personagem
         self.__servidor = servidor
-        self.__reacoes = list(reacoes)
-        self.__proxima = 0                 # índice cíclico das perguntas
-        self.__respondidas_no_turno = 0
         self.__vida_hacker_max = personagem.vida
         self.__vida_hacker = personagem.vida
         self.__etapa = self.ESCOLHENDO_FERRAMENTA
-        self.__reacao_atual = None
 
     # ---- acesso ----
     @property
@@ -51,10 +41,6 @@ class Batalha:
         return self.__etapa
 
     @property
-    def reacao_atual(self):
-        return self.__reacao_atual
-
-    @property
     def hackeado(self):                    # sem parâmetro!
         return self.__servidor.derrotado
 
@@ -78,62 +64,38 @@ class Batalha:
 
         dano_real = 0
         if dano_servidor > 0:
-            dano_real = self.__servidor.receber_dano(dano_servidor, fraqueza)
+            dano_real = self.__servidor.receber_dano(dano_servidor * random.uniform(0.80, 1.20), fraqueza)
         if cura > 0:
             self.__vida_hacker = min(self.__vida_hacker_max, self.__vida_hacker + cura)
         if ruido > 0:
-            self.__vida_hacker = max(0, self.__vida_hacker - ruido)
+            self.__vida_hacker = max(0, self.__vida_hacker - (ruido * random.uniform(0.80, 1.20)))
         return dano_real
-
-    def __proxima_reacao(self):
-        reacao = self.__reacoes[self.__proxima % len(self.__reacoes)]
-        self.__proxima += 1
-        return reacao
 
     # ---- ferramenta ----
     def usar_ferramenta(self, ferramenta):
-        self.__exigir_etapa(self.ESCOLHENDO_FERRAMENTA,
-                            "Agora não é o momento de escolher uma ferramenta.")
+        self.__exigir_etapa(self.ESCOLHENDO_FERRAMENTA, "Agora não é o momento de escolher uma ferramenta.")
         mensagem = self.__aplicar_ferramenta(ferramenta)
 
         if self.hackeado or self.descoberto:
             self.__etapa = self.FIM
-        else:
-            self.__respondidas_no_turno = 0
-            self.__reacao_atual = self.__proxima_reacao()
-            self.__etapa = self.RESPONDENDO_QUIZ
         return mensagem
 
     def __aplicar_ferramenta(self, ferramenta):
         texto = ferramenta.usar()
         ruido = self.__personagem.calcular_ruido(ferramenta.danoSigilo)
         dano = cura = 0
+        fraqueza = None
 
         if hasattr(ferramenta, "dano"):
             dano = self.__personagem.calcular_dano(ferramenta.dano)
+            fraqueza = ferramenta.fraqueza
         elif hasattr(ferramenta, "defesa"):
             cura = ferramenta.defesa
 
-        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura)
+        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
         if cura:
             return f"{texto} Cura: {cura:.0f} | Ruído: {ruido:.0f}"
         return f"{texto} Dano: {dano_real:.0f} | Ruído: {ruido:.0f}"
-
-    # ---- quiz ----
-    def responder_quiz(self, indice):
-        self.__exigir_etapa(self.RESPONDENDO_QUIZ, "Não há pergunta para responder agora.")
-        acertou = self.__reacao_atual.responder(indice, self.__personagem, self)
-        self.__respondidas_no_turno += 1
-
-        if self.hackeado or self.descoberto:
-            self.__reacao_atual = None
-            self.__etapa = self.FIM
-        elif self.__respondidas_no_turno >= self.__servidor.reacoes:
-            self.__reacao_atual = None
-            self.__etapa = self.ESCOLHENDO_FERRAMENTA   # novo turno
-        else:
-            self.__reacao_atual = self.__proxima_reacao()
-        return acertou
 
     def __exigir_etapa(self, etapa, mensagem):
         if self.__etapa != etapa:

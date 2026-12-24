@@ -81,7 +81,7 @@ class Jogo:
         self.ir_para_fase(0)
 
     def ir_para_fase(self, indice):
-        # Cada fase cria uma Batalha nova, então a barra volta a 50
+        # Cada fase cria uma Batalha nova
         """Prepara e abre a fase indicada."""
         classe_servidor, chave_imagem = FASES[indice]
         self.__tela = TelaBatalha(self, indice, classe_servidor, chave_imagem)
@@ -93,7 +93,7 @@ class Jogo:
             self.__tela = TelaFim(
                 self, "HACKEADO!", config.VERDE,
                 [f"* {nome_servidor} foi invadido!",
-                 "* Na próxima fase a barra volta para o meio."],
+                 "* Na próxima fase sua vida é restaurada."],
                 [("PRÓXIMA FASE", lambda: self.ir_para_fase(indice + 1))],
                 chave_imagem)
         else:

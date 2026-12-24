@@ -66,21 +66,22 @@ def cor_do_tipo(ferramenta):
 def explicacao_do_tipo(ferramenta):
     """Retorna uma descrição do funcionamento da categoria da ferramenta."""
     if isinstance(ferramenta, FerramentasDefesa):
-        return "Defesa: avança um pouco a barra e faz pouco ruído."
+        return "Defesa: recupera a sua vida e faz pouco ruído."
     if isinstance(ferramenta, FerramentasBruta):
         return "Força bruta: dano alto, mas muito ruído."
     return "Ataque: causa dano e faz ruído."
 
 
-def previa(ferramenta, personagem):
+def previa(ferramenta, personagem, servidor):
     # Só lê os valores para mostrar na tela
-    """Calcula previamente o avanço e o ruído gerados pela ferramenta."""
+    """Calcula o efeito real da ferramenta (dano ou cura) e o ruído, sem aplicar."""
     ruido = personagem.calcular_ruido(ferramenta.danoSigilo)
     if hasattr(ferramenta, "dano"):
-        avanco = personagem.calcular_dano(ferramenta.dano)
+        bruto = personagem.calcular_dano(ferramenta.dano)
+        valor = servidor.estimar_dano(bruto, ferramenta.fraqueza)
     else:
-        avanco = ferramenta.defesa
-    return avanco, ruido
+        valor = ferramenta.defesa
+    return valor, ruido
 
 
 # Lista de opções com cursor:
