@@ -1,3 +1,5 @@
+import random
+
 class Batalha:
     ESCOLHENDO_FERRAMENTA = "escolhendo_ferramenta"
     FIM = "fim"
@@ -62,11 +64,11 @@ class Batalha:
 
         dano_real = 0
         if dano_servidor > 0:
-            dano_real = self.__servidor.receber_dano(dano_servidor, fraqueza)
+            dano_real = self.__servidor.receber_dano(dano_servidor * random.uniform(0.80, 1.20), fraqueza)
         if cura > 0:
             self.__vida_hacker = min(self.__vida_hacker_max, self.__vida_hacker + cura)
         if ruido > 0:
-            self.__vida_hacker = max(0, self.__vida_hacker - ruido)
+            self.__vida_hacker = max(0, self.__vida_hacker - (ruido * random.uniform(0.80, 1.20)))
         return dano_real
 
     # ---- ferramenta ----
@@ -90,8 +92,7 @@ class Batalha:
         elif hasattr(ferramenta, "defesa"):
             cura = ferramenta.defesa
 
-        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido,
-                                        cura=cura, fraqueza=fraqueza)
+        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
         if cura:
             return f"{texto} Cura: {cura:.0f} | Ruído: {ruido:.0f}"
         return f"{texto} Dano: {dano_real:.0f} | Ruído: {ruido:.0f}"

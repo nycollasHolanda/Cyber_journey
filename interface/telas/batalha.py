@@ -188,9 +188,9 @@ class TelaBatalha(Tela):
         y = caixa.y + 46
         desenhar_texto(tela, tipo_da_ferramenta(ferramenta), pequena, cor_do_tipo(ferramenta), x0 + 4, y)
         y += pequena.get_linesize() + 2
-        desenhar_texto(tela, f"{rotulo}: {valor:.0f}", pequena, config.AMARELO, x0 + 4, y)
+        desenhar_texto(tela, f"{rotulo}: ~{valor:.0f}", pequena, config.AMARELO, x0 + 4, y)
         y += pequena.get_linesize()
-        desenhar_texto(tela, f"RUÍDO:  {ruido:.0f}", pequena, config.VERMELHO_CLARO, x0 + 4, y)
+        desenhar_texto(tela, f"RUÍDO: ~{ruido:.0f}", pequena, config.VERMELHO_CLARO, x0 + 4, y)
         y += pequena.get_linesize() + 6
         for linha in quebrar_texto(ferramenta.descricao, pequena, caixa.right - 16 - x0 - 4):
             desenhar_texto(tela, linha, pequena, config.CINZA, x0 + 4, y)
