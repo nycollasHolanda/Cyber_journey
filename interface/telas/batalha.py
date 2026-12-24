@@ -118,24 +118,28 @@ class TelaBatalha(Tela):
         time = self.__personagem.time
 
         # hacker (esquerda)
-        desenhar_imagem(tela, rec, "hacker", pygame.Rect(24, 20, 104, 104), tinta_do_time(time))
-        desenhar_texto(tela, self.__personagem.nome.upper(), pequena, config.BRANCO, 76, 130, centro=True)
-        desenhar_texto(tela, time.nome, pequena, cor_do_time(time), 76, 146, centro=True)
+        desenhar_imagem(tela, rec, "hacker", pygame.Rect(44, 20, 104, 104), tinta_do_time(time))
+        desenhar_texto(tela, self.__personagem.nome.upper(), pequena, config.BRANCO, 96, 130, centro=True)
+        desenhar_texto(tela, time.nome, pequena, cor_do_time(time), 96, 146, centro=True)
 
         # servidor, treme quando o jogador causa dano
         deslocamento = random.randint(-3, 3) if self.__tremor > 0 else 0
 
         # informações do servidor (direita)
-        x, y = 400, 12
+        x, y = 430, 12
         desenhar_imagem(tela, rec, self.__chave_imagem, pygame.Rect(x + deslocamento, y, 160, 156))
         
     def __desenhar_barra(self, tela, rec):
         pequena = rec.fonte(config.TAM_PEQUENA)
         b = self.__batalha
-        desenhar_barra(tela, pygame.Rect(24, 172, 100, 15), self.__hacker_exibida, b.vida_hacker_max)
-        desenhar_barra(tela, pygame.Rect(430, 172, 100, 15), self.__servidor_exibida, b.vida_servidor_max)
-        desenhar_texto(tela, f"{round(self.__hacker_exibida)}/{b.vida_hacker_max}", pequena, config.BRANCO, 74, 192, centro=True)
-        desenhar_texto(tela, f"{round(self.__servidor_exibida)}/{b.vida_servidor_max}", pequena, config.BRANCO, 480, 192, centro=True)
+        
+        # Barra de vida do hacker
+        desenhar_barra(tela, pygame.Rect(44, 172, 100, 15), self.__hacker_exibida, b.vida_hacker_max)
+        desenhar_texto(tela, f"{round(self.__hacker_exibida)}/{b.vida_hacker_max}", pequena, config.BRANCO, 94, 192, centro=True)
+
+        # Barra de vida do servidor
+        desenhar_barra(tela, pygame.Rect(460, 172, 100, 15), self.__servidor_exibida, b.vida_servidor_max)
+        desenhar_texto(tela, f"{round(self.__servidor_exibida)}/{b.vida_servidor_max}", pequena, config.BRANCO, 510, 192, centro=True)
 
     def __desenhar_mensagem(self, tela, rec):
         """Desenha a mensagem atual apresentada ao jogador."""
