@@ -68,8 +68,9 @@ class Batalha:
         if cura > 0:
             self.__vida_hacker = min(self.__vida_hacker_max, self.__vida_hacker + cura)
         if ruido > 0:
-            self.__vida_hacker = max(0, self.__vida_hacker - (ruido * random.uniform(0.80, 1.20)))
-        return dano_real
+            ruido_real = (ruido * random.uniform(0.80, 1.20))
+            self.__vida_hacker = max(0, self.__vida_hacker - ruido_real)
+        return [dano_real, ruido_real]
 
     # ---- ferramenta ----
     def usar_ferramenta(self, ferramenta):
@@ -92,10 +93,10 @@ class Batalha:
         elif hasattr(ferramenta, "defesa"):
             cura = ferramenta.defesa
 
-        dano_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
+        dados_finais = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
         if cura:
-            return f"{texto} Cura: {cura:.0f} | Ruído: {ruido:.0f}"
-        return f"{texto} Dano: {dano_real:.0f} | Ruído: {ruido:.0f}"
+            return f"{texto} Cura: {cura:.0f} | Ruído: {dados_finais[1]:.0f}"
+        return f"{texto} Dano: {dados_finais[0]:.0f} | Ruído: {dados_finais[1]:.0f}"
 
     def __exigir_etapa(self, etapa, mensagem):
         if self.__etapa != etapa:
