@@ -63,14 +63,17 @@ class Batalha:
             raise ValueError("Dano, ruído e cura não podem ser negativos.")
 
         dano_real = 0
+        cura_real = 0
         if dano_servidor > 0:
             dano_real = self.__servidor.receber_dano(dano_servidor * random.uniform(0.80, 1.20), fraqueza)
         if cura > 0:
-            self.__vida_hacker = min(self.__vida_hacker_max, self.__vida_hacker + cura)
+            cura_real = (cura * random.uniform(0.80, 1.20))
+            self.__vida_hacker = min(self.__vida_hacker_max, self.__vida_hacker + cura_real)
         if ruido > 0:
             ruido_real = (ruido * random.uniform(0.80, 1.20))
             self.__vida_hacker = max(0, self.__vida_hacker - ruido_real)
-        return [dano_real, ruido_real]
+        dados_finais = [dano_real, cura_real, ruido_real]
+        return dados_finais
 
     # ---- ferramenta ----
     def usar_ferramenta(self, ferramenta):
@@ -95,8 +98,8 @@ class Batalha:
 
         dados_finais = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
         if cura:
-            return f"{texto} Cura: {cura:.0f} | Ruído: {dados_finais[1]:.0f}"
-        return f"{texto} Dano: {dados_finais[0]:.0f} | Ruído: {dados_finais[1]:.0f}"
+            return f"{texto} Cura: {dados_finais[1]:.0f} | Ruído: {dados_finais[2]:.0f}"
+        return f"{texto} Dano: {dados_finais[0]:.0f} | Ruído: {dados_finais[2]:.0f}"
 
     def __exigir_etapa(self, etapa, mensagem):
         if self.__etapa != etapa:
