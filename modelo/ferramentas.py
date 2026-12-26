@@ -2,10 +2,11 @@ from abc import ABC, abstractmethod
 
 # CLASSES FERRAMENTAS
 class Ferramentas(ABC):
-    def __init__(self, nome, descricao, danoSigilo):
+    def __init__(self, nome, descricao, danoSigilo, comando):
         self.__nome = nome
         self.__descricao = descricao
         self.__danoSigilo = danoSigilo
+        self.__comando = comando
 
     @property
     def nome(self):
@@ -19,14 +20,18 @@ class Ferramentas(ABC):
     def danoSigilo(self):
         return self.__danoSigilo
 
+    @property
+    def comando(self):
+        return self.__comando
+
     @abstractmethod
     def usar(self):
         pass
 
 
 class FerramentasAtaque(Ferramentas):
-    def __init__(self, nome, descricao, dano, danoSigilo, fraqueza=None):
-        super().__init__(nome, descricao, danoSigilo)
+    def __init__(self, nome, descricao, dano, danoSigilo, comando, fraqueza=None):
+        super().__init__(nome, descricao, danoSigilo, comando)
         self.__dano = dano
         self.__fraqueza = fraqueza
 
@@ -48,8 +53,8 @@ class FerramentasBruta(FerramentasAtaque):
 
 
 class FerramentasDefesa(Ferramentas):
-    def __init__(self, nome, descricao, defesa, danoSigilo):
-        super().__init__(nome, descricao, danoSigilo)
+    def __init__(self, nome, descricao, defesa, danoSigilo, comando):
+        super().__init__(nome, descricao, danoSigilo, comando)
         self.__defesa = defesa
 
     @property

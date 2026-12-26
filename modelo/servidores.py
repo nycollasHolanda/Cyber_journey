@@ -49,13 +49,14 @@ class VulnerabilidadeMixin:
 #Servidor Base
 
 class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
-    def __init__(self, nome, defesa, vida=100, vulnerabilidades=(), reacoes=1):
+    def __init__(self, nome, defesa, alvo ,vida=100, vulnerabilidades=(), reacoes=1):
         if reacoes < 1:
             raise ValueError("O servidor precisa reagir pelo menos 1 vez por turno.")
         self.__nome = nome
         self.__vida_maxima = vida
         self.__vida = vida
         self.__reacoes = reacoes
+        self.__alvo = alvo
         self._iniciar_defesa(defesa)
         self._iniciar_vulnerabilidades(vulnerabilidades)
 
@@ -103,6 +104,7 @@ class ServidorWeb(Servidor):
         super().__init__(
             nome="Servidor Web",
             defesa=5,
+            alvo = "web.corp",
             vulnerabilidades=["sql_injection", "xss"],
         )
 
@@ -118,6 +120,7 @@ class ServidorArquivos(Servidor):
         super().__init__(
             nome="Servidor de Arquivos",
             defesa=8,
+            alvo = "files.corp",
             vulnerabilidades=["permissao_fraca", "senha_fraca"],
         )
 
@@ -133,6 +136,7 @@ class ServidorBanco(Servidor):
         super().__init__(
             nome="Banco de Dados",
             defesa=12,
+            alvo = "db.corp",
             vulnerabilidades=["senha_fraca"],
         )
 
