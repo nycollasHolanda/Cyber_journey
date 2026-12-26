@@ -79,6 +79,10 @@ class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
     @property
     def reacoes(self):
         return self.__reacoes
+    
+    @property
+    def alvo(self):
+        return self.__alvo
 
     @property
     @abstractmethod
