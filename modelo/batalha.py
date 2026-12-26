@@ -1,5 +1,14 @@
+from dataclasses import dataclass
 import random
-
+    
+@dataclass(frozen=True)
+class ResultadoTurno:
+    ferramenta: str
+    dano: float = 0
+    ruido: float = 0
+    cura: float = 0
+    explorou_fraqueza: bool = False
+    
 class Batalha:
     ESCOLHENDO_FERRAMENTA = "escolhendo_ferramenta"
     FIM = "fim"
@@ -62,8 +71,7 @@ class Batalha:
         if dano_servidor < 0 or ruido < 0 or cura < 0:
             raise ValueError("Dano, ruído e cura não podem ser negativos.")
 
-        dano_real = 0
-        cura_real = 0
+        dano_real, cura_real, ruido_real = 0, 0, 0
         if dano_servidor > 0:
             dano_real = self.__servidor.receber_dano(dano_servidor * random.uniform(0.80, 1.20), fraqueza)
         if cura > 0:
@@ -72,8 +80,7 @@ class Batalha:
         if ruido > 0:
             ruido_real = (ruido * random.uniform(0.80, 1.20))
             self.__vida_hacker = max(0, self.__vida_hacker - ruido_real)
-        dados_finais = [dano_real, cura_real, ruido_real]
-        return dados_finais
+        return dano_real, cura_real, ruido_real
 
     # ---- ferramenta ----
     def usar_ferramenta(self, ferramenta):
@@ -85,7 +92,6 @@ class Batalha:
         return mensagem
 
     def __aplicar_ferramenta(self, ferramenta):
-        texto = ferramenta.usar()
         ruido = self.__personagem.calcular_ruido(ferramenta.danoSigilo)
         dano = cura = 0
         fraqueza = None
@@ -96,10 +102,15 @@ class Batalha:
         elif hasattr(ferramenta, "defesa"):
             cura = ferramenta.defesa
 
-        dados_finais = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
-        if cura:
-            return f"{texto} Cura: {dados_finais[1]:.0f} | Ruído: {dados_finais[2]:.0f}"
-        return f"{texto} Dano: {dados_finais[0]:.0f} | Ruído: {dados_finais[2]:.0f}"
+        dano_real, cura_real, ruido_real = self.aplicar_efeito(dano_servidor=dano, ruido=ruido, cura=cura, fraqueza=fraqueza)
+
+        return ResultadoTurno(
+            ferramenta=ferramenta.nome,
+            dano=dano_real,
+            ruido=ruido_real,
+            cura=cura_real,
+            explorou_fraqueza=(fraqueza is not None and self.__servidor.tem_vulnerabilidade(fraqueza)),
+        )
 
     def __exigir_etapa(self, etapa, mensagem):
         if self.__etapa != etapa:

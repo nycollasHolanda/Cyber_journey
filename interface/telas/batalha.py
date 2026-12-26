@@ -32,7 +32,7 @@ class TelaBatalha(Tela):
         
         self.__mensagem = None
         self.__log = []
-        self.__registrar(f"conectado: {self.__servidor.nome}")
+        self.__registrar(f"[*] conectado: {self.__servidor.nome}", config.CINZA)
         
         self.__mostrar(f"* {self.__servidor.nome} apareceu!\n* {self.__servidor.descricao}")
         
@@ -92,20 +92,35 @@ class TelaBatalha(Tela):
         fonte = self._jogo.recursos.fonte(config.TAM_NORMAL)
         self.__mensagem = TextoDigitado(texto, fonte, self.CAIXA.w - 32)
 
-    def __registrar(self, texto):
+    def __registrar(self, texto, cor=config.VERDE):
         """Acrescenta uma linha ao histórico do terminal."""
-        self.__log.append(texto)
+        self.__log.append((texto, cor))
         del self.__log[:-50]          # guarda só as últimas 50
+
+    def __resgistrar_resultado(self, ferramenta, resultado):
+        comando = ferramenta.comando.format(alvo=self.__servidor.alvo)
+        self.__registrar(f"$ {comando}", config.BRANCO)
+
+        if resultado.explorou_fraqueza:
+            self.__registrar("[+] vulneravel!", config.AMARELO)
+
+        if hasattr(ferramenta, "dano"):
+            self.__registrar(f"[+] dano ao alvo: {resultado.dano:.0f}")
+        else:
+            self.__registrar(f"[+] cura: {resultado.cura:.0f}")
+
+        self.__registrar(f"[!] ruido gerado: {resultado.ruido:.0f}", config.VERMELHO)
 
     def __usar_ferramenta(self):
         """Aplica a ferramenta escolhida e apresenta o resultado ao jogador."""
         ferramenta = self.__catalogo[self.__lista_ferramentas.indice]
-        texto = self.__batalha.usar_ferramenta(ferramenta)
+        resultado = self.__batalha.usar_ferramenta(ferramenta)
         if hasattr(ferramenta, "dano"):
             self.__tremor = 0.4
-        self.__registrar(texto)
+        texto = f"{resultado.ferramenta}: dano {resultado.dano:.0f} | cura {resultado.cura:.0f} | ruído {resultado.ruido:.0f}"
+        self.__resgistrar_resultado(ferramenta, resultado)
         self.__mostrar("* " + texto)
-
+    
     def __avancar_mensagem(self):
         """Avança a sequência de mensagens exibidas durante a batalha."""
         if not self.__mensagem.completo:
@@ -203,12 +218,14 @@ class TelaBatalha(Tela):
         passo = fonte.get_linesize()
 
         linhas = []
-        for entrada in self.__log:
-            linhas.extend(quebrar_texto("> " + entrada, fonte, caixa.w - 24))
+
+        for texto, cor in self.__log:
+            for pedaco in quebrar_texto(texto, fonte, caixa.w - 24):
+                linhas.append((pedaco, cor))
 
         maximo = (caixa.h - 20) // passo
-        for i, linha in enumerate(linhas[-maximo:]):
-            desenhar_texto(tela, linha, fonte, config.VERDE, caixa.x + 12, caixa.y + 10 + i * passo)
+        for i, (linha, cor) in enumerate(linhas[-maximo:]):
+            desenhar_texto(tela, linha, fonte, cor, caixa.x + 12, caixa.y + 10 + i * passo)
 
     @staticmethod
     def __aproximar(atual, alvo, passo):
