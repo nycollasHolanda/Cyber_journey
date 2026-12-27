@@ -11,6 +11,7 @@ class ResultadoTurno:
     
 class Batalha:
     ESCOLHENDO_FERRAMENTA = "escolhendo_ferramenta"
+    TURNO_SERVIDOR = "turno_ferramenta"
     FIM = "fim"
 
     def __init__(self, personagem, servidor):
@@ -82,6 +83,20 @@ class Batalha:
             self.__vida_hacker = max(0, self.__vida_hacker - ruido_real)
         return dano_real, cura_real, ruido_real
 
+    # ---- ação do servidor ----
+    def turno_servidor(self):
+        self.__exigir_etapa(self.TURNO_SERVIDOR, "Não é o turno do servidor.")
+        reacao = self.__servidor.reagir()
+        
+        self.__vida_hacker = max(0, self.__vida_hacker - reacao.dano_hacker)
+
+        if self.descoberto:
+            self.__etapa = self.FIM
+        else:
+            self.__etapa = self.ESCOLHENDO_FERRAMENTA
+        return reacao
+
+
     # ---- ferramenta ----
     def usar_ferramenta(self, ferramenta):
         self.__exigir_etapa(self.ESCOLHENDO_FERRAMENTA, "Agora não é o momento de escolher uma ferramenta.")
@@ -89,6 +104,8 @@ class Batalha:
 
         if self.hackeado or self.descoberto:
             self.__etapa = self.FIM
+        else:
+            self.__etapa = self.TURNO_SERVIDOR
         return mensagem
 
     def __aplicar_ferramenta(self, ferramenta):
