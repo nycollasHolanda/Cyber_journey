@@ -107,7 +107,8 @@ class ServidorWeb(Servidor):
         """Inicializa o servidor web com suas características e vulnerabilidades."""
         super().__init__(
             nome="Servidor Web",
-            defesa=5,
+            vida=120,
+            defesa=6,
             alvo = "web.corp",
             vulnerabilidades=["sql_injection", "xss"],
         )
@@ -123,6 +124,7 @@ class ServidorArquivos(Servidor):
         """Inicializa o servidor de arquivos com suas características e vulnerabilidades."""
         super().__init__(
             nome="Servidor de Arquivos",
+            vida=180,
             defesa=8,
             alvo = "files.corp",
             vulnerabilidades=["permissao_fraca", "senha_fraca"],
@@ -139,7 +141,8 @@ class ServidorBanco(Servidor):
         """Inicializa o banco de dados com suas características e vulnerabilidades."""
         super().__init__(
             nome="Banco de Dados",
-            defesa=12,
+            vida=260,
+            defesa=9,
             alvo = "db.corp",
             vulnerabilidades=["senha_fraca"],
         )
