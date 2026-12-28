@@ -5,10 +5,10 @@ FPS = 60
 TITULO_JANELA = "CYBER_JOURNEY"
 
 IMAGENS = {
-    "hacker":            "../assets/imagens/hacker2.png",
-    "servidor_web":      "../assets/imagens/servidor_web2.png",
-    "servidor_arquivos": "../assets/imagens/servidor_arquivos2.png",
-    "servidor_banco":    "../assets/imagens/servidor_banco2.png",
+    "hacker":            "../assets/imagens/hacker.png",
+    "servidor_web":      "../assets/imagens/servidor_web.png",
+    "servidor_arquivos": "../assets/imagens/servidor_arquivos.png",
+    "servidor_banco":    "../assets/imagens/servidor_banco.png",
 }
 
 # o jogo usa uma fonte monoespaçada do sistema.
