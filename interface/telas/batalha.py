@@ -120,7 +120,16 @@ class TelaBatalha(Tela):
         texto = f"{resultado.ferramenta}: dano {resultado.dano:.0f} | cura {resultado.cura:.0f} | ruído {resultado.ruido:.0f}"
         self.__resgistrar_resultado(ferramenta, resultado)
         self.__mostrar("* " + texto)
-    
+
+    def __executar_turno_servidor(self):
+        r = self.__batalha.turno_servidor()
+        self.__registrar(f"[server] {r.mensagem}", config.VERMELHO_CLARO)
+        if r.dano_hacker > 0:
+            self.__registrar(f"[!] sigilo: -{r.dano_hacker:.0f}", config.VERMELHO_CLARO)
+            self.__mostrar(f"* {r.mensagem}! Você perdeu {r.dano_hacker:.0F} de vida.")
+        else:
+            self.__mostrar(f"* {r.mensagem}!")
+
     def __avancar_mensagem(self):
         """Avança a sequência de mensagens exibidas durante a batalha."""
         if not self.__mensagem.completo:
@@ -129,6 +138,8 @@ class TelaBatalha(Tela):
         self.__mensagem = None
         if self.__batalha.terminou:
             self.__espera_fim = 1.0
+        elif self.__batalha.etapa == Batalha.TURNO_SERVIDOR:
+            self.__executar_turno_servidor()
 
     def __encerrar(self):
         """Finaliza a fase e encaminha o jogo para a tela de resultado."""

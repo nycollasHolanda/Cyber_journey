@@ -1,4 +1,11 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+import random
+
+@dataclass(frozen=True)
+class ResultadoServidor:
+    mensagem: str
+    dano_hacker: float = 0
 
 class DefesaMixin:
     def _iniciar_defesa(self, defesa):
@@ -89,6 +96,11 @@ class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
     def descricao(self):
         pass
 
+    @abstractmethod
+    def reagir(self):
+        """Decide a ação do servidor no turno dele um ResultadoServidor."""
+        pass
+
     def estimar_dano(self, dano, fraqueza=None):
         """Calcula o dano que seria causado (bônus de fraqueza e defesa), sem aplicar."""
         dano = self.aplicar_bonus_vulnerabilidade(dano, fraqueza)
@@ -107,7 +119,8 @@ class ServidorWeb(Servidor):
         """Inicializa o servidor web com suas características e vulnerabilidades."""
         super().__init__(
             nome="Servidor Web",
-            defesa=5,
+            vida=120,
+            defesa=6,
             alvo = "web.corp",
             vulnerabilidades=["sql_injection", "xss"],
         )
@@ -117,12 +130,21 @@ class ServidorWeb(Servidor):
         """Retorna a descrição do objeto."""
         return "Site da empresa: fácil de acessar, mas cheio de falhas."
 
+    def reagir(self):
+        LIMITE_DEFESA = 10
+
+        if self.defesa < LIMITE_DEFESA:
+            self.fortalecer(2)
+            return ResultadoServidor("WAF ativado: a defesa aumentou")
+        return ResultadoServidor("WAF no limite", dano_hacker=(random.randint(1, 4)))
+
 
 class ServidorArquivos(Servidor):
     def __init__(self):
         """Inicializa o servidor de arquivos com suas características e vulnerabilidades."""
         super().__init__(
             nome="Servidor de Arquivos",
+            vida=180,
             defesa=8,
             alvo = "files.corp",
             vulnerabilidades=["permissao_fraca", "senha_fraca"],
@@ -133,13 +155,18 @@ class ServidorArquivos(Servidor):
         """Retorna a descrição do objeto."""
         return "Armazena documentos internos: permissões mal configuradas."
 
+    def reagir(self):
+
+
+        return ResultadoServidor("IP rastreado", dano_hacker=(random.randint(4, 6)))
 
 class ServidorBanco(Servidor):
     def __init__(self):
         """Inicializa o banco de dados com suas características e vulnerabilidades."""
         super().__init__(
             nome="Banco de Dados",
-            defesa=12,
+            vida=260,
+            defesa=9,
             alvo = "db.corp",
             vulnerabilidades=["senha_fraca"],
         )
@@ -148,3 +175,10 @@ class ServidorBanco(Servidor):
     def descricao(self):
         """Retorna a descrição do objeto."""
         return "Guarda os dados sensíveis: o servidor mais bem defendido."
+
+    def reagir(self):
+        LIMITE_DEFESA = 16
+
+        if self.defesa < LIMITE_DEFESA:
+            self.fortalecer(2)
+        return ResultadoServidor("Intrusão detectada", dano_hacker=(random.randint(5, 9)))

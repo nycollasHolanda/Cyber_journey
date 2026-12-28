@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import random
     
 @dataclass(frozen=True)
@@ -11,6 +11,7 @@ class ResultadoTurno:
     
 class Batalha:
     ESCOLHENDO_FERRAMENTA = "escolhendo_ferramenta"
+    TURNO_SERVIDOR = "turno_servidor"
     FIM = "fim"
 
     def __init__(self, personagem, servidor):
@@ -58,6 +59,10 @@ class Batalha:
         return self.__vida_hacker <= 0
 
     @property
+    def venceu(self):
+        return self.hackeado and not self.descoberto
+
+    @property
     def terminou(self):
         return self.__etapa == self.FIM
 
@@ -82,6 +87,21 @@ class Batalha:
             self.__vida_hacker = max(0, self.__vida_hacker - ruido_real)
         return dano_real, cura_real, ruido_real
 
+    # ---- ação do servidor ----
+    def turno_servidor(self):
+        self.__exigir_etapa(self.TURNO_SERVIDOR, "Não é o turno do servidor.")
+        reacao = self.__servidor.reagir()
+        dano = self.__personagem.calcular_ruido(reacao.dano_hacker)
+        reacao = replace(reacao, dano_hacker=dano)
+        self.__vida_hacker = max(0, self.__vida_hacker - dano)
+
+        if self.descoberto:
+            self.__etapa = self.FIM
+        else:
+            self.__etapa = self.ESCOLHENDO_FERRAMENTA
+        return reacao
+
+
     # ---- ferramenta ----
     def usar_ferramenta(self, ferramenta):
         self.__exigir_etapa(self.ESCOLHENDO_FERRAMENTA, "Agora não é o momento de escolher uma ferramenta.")
@@ -89,6 +109,8 @@ class Batalha:
 
         if self.hackeado or self.descoberto:
             self.__etapa = self.FIM
+        else:
+            self.__etapa = self.TURNO_SERVIDOR
         return mensagem
 
     def __aplicar_ferramenta(self, ferramenta):
@@ -119,6 +141,6 @@ class Batalha:
     def resultado(self):
         if not self.terminou:
             return "Batalha em andamento."
-        if self.hackeado:
-            return "Servidor hackeado! Você venceu."
-        return "Você foi descoberto! Fim de jogo."
+        if self.descoberto:
+            return "Você foi descoberto! Fim de jogo."
+        return "Servidor hackeado! Você venceu."
