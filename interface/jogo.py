@@ -2,7 +2,7 @@
 import pygame
 from . import config
 from interface.recursos import Recursos
-from modelo.catalogo import criar_catalogo
+from modelo.catalogo import Catalogo
 from modelo.personagem import Personagem
 from modelo.servidores import ServidorWeb, ServidorArquivos, ServidorBanco
 from interface.telas.telas import tinta_do_time
@@ -29,7 +29,7 @@ class Jogo:
         self.__virtual = pygame.Surface((config.LARGURA, config.ALTURA))
         self.__relogio = pygame.time.Clock()
         self.__recursos = Recursos()
-        self.__catalogo = criar_catalogo()
+        self.__catalogo = Catalogo.padrao()
         self.__personagem = None
         self.__rodando = True
         self.__tela = None
