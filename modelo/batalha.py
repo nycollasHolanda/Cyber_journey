@@ -11,7 +11,7 @@ class ResultadoTurno:
     
 class Batalha:
     ESCOLHENDO_FERRAMENTA = "escolhendo_ferramenta"
-    TURNO_SERVIDOR = "turno_ferramenta"
+    TURNO_SERVIDOR = "turno_servidor"
     FIM = "fim"
 
     def __init__(self, personagem, servidor):
@@ -57,6 +57,10 @@ class Batalha:
     @property
     def descoberto(self):
         return self.__vida_hacker <= 0
+
+    @property
+    def venceu(self):
+        return self.hackeado and not self.descoberto
 
     @property
     def terminou(self):
@@ -136,6 +140,6 @@ class Batalha:
     def resultado(self):
         if not self.terminou:
             return "Batalha em andamento."
-        if self.hackeado:
-            return "Servidor hackeado! Você venceu."
-        return "Você foi descoberto! Fim de jogo."
+        if self.descoberto:
+            return "Você foi descoberto! Fim de jogo."
+        return "Servidor hackeado! Você venceu."
