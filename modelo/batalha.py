@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import random
     
 @dataclass(frozen=True)
@@ -91,8 +91,9 @@ class Batalha:
     def turno_servidor(self):
         self.__exigir_etapa(self.TURNO_SERVIDOR, "Não é o turno do servidor.")
         reacao = self.__servidor.reagir()
-        
-        self.__vida_hacker = max(0, self.__vida_hacker - reacao.dano_hacker)
+        dano = self.__personagem.calcular_ruido(reacao.dano_hacker)
+        reacao = replace(reacao, dano_hacker=dano)
+        self.__vida_hacker = max(0, self.__vida_hacker - dano)
 
         if self.descoberto:
             self.__etapa = self.FIM
