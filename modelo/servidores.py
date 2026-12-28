@@ -56,13 +56,10 @@ class VulnerabilidadeMixin:
 #Servidor Base
 
 class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
-    def __init__(self, nome, defesa, alvo ,vida=100, vulnerabilidades=(), reacoes=1):
-        if reacoes < 1:
-            raise ValueError("O servidor precisa reagir pelo menos 1 vez por turno.")
+    def __init__(self, nome, defesa, alvo ,vida=100, vulnerabilidades=()):
         self.__nome = nome
         self.__vida_maxima = vida
         self.__vida = vida
-        self.__reacoes = reacoes
         self.__alvo = alvo
         self._iniciar_defesa(defesa)
         self._iniciar_vulnerabilidades(vulnerabilidades)
@@ -83,10 +80,6 @@ class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
     def derrotado(self):
         return self.__vida <= 0
 
-    @property
-    def reacoes(self):
-        return self.__reacoes
-    
     @property
     def alvo(self):
         return self.__alvo
@@ -156,8 +149,6 @@ class ServidorArquivos(Servidor):
         return "Armazena documentos internos: permissões mal configuradas."
 
     def reagir(self):
-
-
         return ResultadoServidor("IP rastreado", dano_hacker=(random.randint(4, 6)))
 
 class ServidorBanco(Servidor):

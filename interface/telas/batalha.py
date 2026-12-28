@@ -5,7 +5,6 @@ import interface.config as config
 from interface.telas.telas import (Tela, ListaOpcoes, foi_confirmacao, cor_do_time, tinta_do_time, tipo_da_ferramenta, cor_do_tipo, previa)
 from interface.desenho import (desenhar_caixa, desenhar_coracao, desenhar_texto, desenhar_barra, desenhar_imagem, quebrar_texto, TextoDigitado)
 from modelo.batalha import Batalha
-from modelo.personagem import Personagem
 
 # Batalha
 class TelaBatalha(Tela):
@@ -97,7 +96,7 @@ class TelaBatalha(Tela):
         self.__log.append((texto, cor))
         del self.__log[:-50]          # guarda só as últimas 50
 
-    def __resgistrar_resultado(self, ferramenta, resultado):
+    def __registrar_resultado(self, ferramenta, resultado):
         comando = ferramenta.comando.format(alvo=self.__servidor.alvo)
         self.__registrar(f"$ {comando}", config.BRANCO)
 
@@ -118,7 +117,7 @@ class TelaBatalha(Tela):
         if hasattr(ferramenta, "dano"):
             self.__tremor = 0.4
         texto = f"{resultado.ferramenta}: dano {resultado.dano:.0f} | cura {resultado.cura:.0f} | ruído {resultado.ruido:.0f}"
-        self.__resgistrar_resultado(ferramenta, resultado)
+        self.__registrar_resultado(ferramenta, resultado)
         self.__mostrar("* " + texto)
 
     def __executar_turno_servidor(self):
