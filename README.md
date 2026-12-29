@@ -1,133 +1,162 @@
-# Cyber_Journey
+# CYBER_JOURNEY
 
-Jogo em Python (Pygame) de invasão por turnos, feito como trabalho final de **Programação Orientada a Objetos**. Você é um hacker que precisa invadir três servidores sem ser descoberto, usando ferramentas reais de segurança e respondendo perguntas sobre vulnerabilidades.
-
-O foco do projeto é o **modelo orientado a objetos**. Por isso o código está dividido em duas partes: `modelo/`, com as regras do jogo (sem Pygame), e `interface/`, com a parte gráfica.
-
-## Integrantes
-
-- Antonio Nycollas de Holanda Freitas
-- Pedro Victor Bezerra de Sousa
-- Paulo Cavalcante Vieira Junior
+Jogo de batalha por turnos, feito em Python com pygame, em que você é um hacker invadindo servidores de uma empresa. Cada ferramenta causa dano ao servidor, mas faz **ruído**, e o ruído consome o seu **sigilo** (a vida do hacker). Hackeie o servidor antes de ser descoberto.
 
 ## Como jogar
 
-### Objetivo
+O objetivo é zerar a vida do servidor sem zerar a sua.
 
-Cada fase tem uma **barra de invasão** de 0 a 100 que começa em 50.
+1. Escolha um time (Red, Blue ou Purple).
+2. A cada turno, escolha uma ferramenta:
+   - **Ataque e força bruta** causam dano ao servidor e geram ruído, que tira vida do hacker.
+   - **Defesa** cura o hacker, com pouco ruído.
+3. Depois da sua ação, o servidor reage no turno dele. Cada servidor reage de um jeito: o Servidor Web fortalece a própria defesa, os demais rastreiam o seu IP e tiram vida do hacker.
+4. Se os dois zerarem no mesmo turno, você perde.
+5. Vença os três servidores em sequência. A vida do hacker é restaurada a cada fase.
 
-- Chegou a **100**: o servidor foi hackeado e você avança de fase.
-- Caiu a **0**: você foi descoberto e a fase termina.
+### Fraquezas
 
-### Como funciona um turno
+Cada servidor tem vulnerabilidades. Se a ferramenta explora uma delas, o dano recebe um bônus de 1,5x antes de descontar a defesa do servidor. A prévia mostrada no menu de ferramentas já considera isso, então vale comparar os números antes de escolher.
 
-1. **Escolha uma ferramenta** do catálogo.
-   - Ferramentas de **ataque** e de **força bruta** fazem a barra avançar, mas geram ruído.
-   - Ferramentas de **defesa** (anonimato, limpeza de rastros) também avançam a barra e geram pouco ruído.
-2. **O servidor reage** com uma pergunta de múltipla escolha sobre segurança.
-   - **Acertou**: a barra avança.
-   - **Errou**: você faz ruído e a barra diminui.
+### Valores aproximados
 
-### Os três times
+Dano, cura e ruído sofrem uma variação aleatória de 80% a 120% a cada uso. Por isso a prévia mostra valores com `~`. O valor real aparece no terminal depois do uso.
 
-O time escolhido altera o dano e o ruído de todas as suas ações.
+### Times
 
 | Time | Dano | Ruído | Estilo |
 |---|---|---|---|
-| Red Team | x1.5 | x1.5 | Ofensivo: causa mais dano, mas faz muito ruído |
-| Blue Team | x0.7 | x0.6 | Defensivo: causa menos dano, mas faz pouco ruído |
-| Purple Team | x1.0 | x1.0 | Equilibrado |
+| Red Team | x1,5 | x1,5 | Ofensivo: muito dano, muito ruído |
+| Blue Team | x0,7 | x0,6 | Defensivo: pouco dano, pouco ruído |
+| Purple Team | x1,0 | x1,0 | Equilibrado |
 
-### Os três servidores (fases)
-
-| Fase | Servidor | Defesa | Perguntas | Vulnerabilidades |
-|---|---|---|---|---|
-| 1 | Servidor Web | 5 | 1 | SQL Injection, XSS |
-| 2 | Servidor de Arquivos | 8 | 2 | Permissão fraca, senha fraca |
-| 3 | Banco de Dados | 12 | 3 | Senha fraca |
+O multiplicador de ruído do time também vale para o rastreio do servidor.
 
 ### Ferramentas
 
-| Tipo | Ferramenta | Dano / Defesa | Ruído |
-|---|---|---|---|
-| Ataque | SQLMap | 15 | 15 |
-| Ataque | Phishing/SET | 20 | 12 |
-| Força bruta | Hydra | 28 | 22 |
-| Força bruta | MetaSploit | 30 | 25 |
-| Defesa | ProxyChains | 12 | 5 |
-| Defesa | Rede Tor | 18 | 8 |
-| Defesa | Log Cleaner | 15 | 6 |
-| Defesa | VeraCrypt | 20 | 15 |
+| Ferramenta | Tipo | Fraqueza que explora |
+|---|---|---|
+| SQLMap | Ataque | `sql_injection` |
+| Phishing/SET | Ataque | `senha_fraca` |
+| Hydra | Força bruta | `senha_fraca` |
+| MetaSploit | Força bruta | `permissao_fraca` |
+| ProxyChains | Defesa | - |
+| Rede Tor | Defesa | - |
+| Log Cleaner | Defesa | - |
+| VeraCrypt | Defesa | - |
 
-### Fórmulas
+A lista completa, com os valores de dano, cura e ruído, está em `modelo/catalogo.py` e também na tela **FERRAMENTAS** do menu.
 
-```
-dano final  = (dano da ferramenta + ataque do personagem) x multiplicador de dano do time
-ruído final = ruído da ferramenta x multiplicador de ruído do time
-```
+### Servidores
+
+| Fase | Servidor | Comportamento no turno dele |
+|---|---|---|
+| 1 | Servidor Web | Ativa um WAF e aumenta a defesa até um limite; depois causa pouco dano |
+| 2 | Servidor de Arquivos | Rastreia o IP e tira vida do hacker |
+| 3 | Banco de Dados | Aumenta a defesa até um limite e rastreia com mais força |
+
+### Controles
+
+| Ação | Teclas |
+|---|---|
+| Mover | Setas ou WASD |
+| Confirmar | Z, Enter ou Espaço |
+| Voltar | X, Esc ou Backspace |
+| Tela cheia | F11 |
+
+O mouse também funciona nos menus (clique esquerdo confirma, direito volta).
 
 ## Como executar
 
-Requisitos: **Python 3.10 ou superior** e a biblioteca **Pygame**.
+Requisitos: Python 3 e [pygame-ce](https://pyga.me/).
 
 ```bash
-pip install pygame
+pip install pygame-ce
 python main.py
 ```
 
-Rode sempre a partir da **raiz do projeto** (a pasta onde está o `main.py`), para que os imports e os caminhos das imagens funcionem.
-
-Dica: a tecla **F11** alterna tela cheia, e a janela pode ser redimensionada.
+Execute o comando a partir da pasta raiz do projeto, onde fica o `main.py`.
 
 ## Estrutura do projeto
 
 ```
 Cyber_journey/
-├── main.py                  # Ponto de entrada do jogo
-├── README.md
-│
-├── modelo/                  # Regras do jogo (POO puro, sem Pygame)
-│   ├── personagem.py        # Time (RedTeam, BlueTeam, PurpleTeam) e Personagem
-│   ├── ferramentas.py       # Ferramentas e subclasses (Ataque, Bruta, Defesa)
-│   ├── catalogo.py          # Lista de ferramentas disponíveis
-│   ├── servidores.py        # Mixins, Servidor e os 3 servidores
-│   ├── reacao.py            # Reacao (pergunta do servidor) e as perguntas de cada fase
-│   └── batalha.py           # Controla a barra de invasão e as etapas do turno
-│
-├── interface/               # Parte gráfica (Pygame)
-│   ├── jogo.py              # Janela, loop principal e troca de telas
-│   ├── config.py            # Tamanhos, cores e caminhos das imagens
-│   ├── recursos.py          # Carregamento e cache de fontes e imagens
-│   ├── desenho.py           # Funções de desenho (barra, caixas, texto digitado)
-│   └── telas/               # Todas as telas do jogo (herdam de Tela)
-│
-├── assets/imagens/          # Imagens do hacker e dos servidores
-└── docs/
-    ├── Diagrama.png         # Diagrama de classes (UML)
-    └── Diarios_De_IA/       # Diários de uso de IA de cada integrante
+├── main.py              # ponto de entrada
+├── assets/imagens/      # imagens do hacker e dos servidores
+├── docs/                # diagrama e documentação
+├── modelo/              # regras do jogo (não depende do pygame)
+│   ├── batalha.py       # turnos, vida dos dois lados, fim de jogo
+│   ├── catalogo.py      # classe Catalogo e as ferramentas padrão
+│   ├── ferramentas.py   # Ferramentas, Ataque, Bruta e Defesa
+│   ├── personagem.py    # Personagem e os times
+│   └── servidores.py    # Servidor e os três servidores do jogo
+└── interface/           # tudo que usa pygame
+    ├── config.py        # tamanhos, cores e caminhos das imagens
+    ├── jogo.py          # janela, loop principal e troca de telas
+    ├── recursos.py      # cache de fontes e imagens
+    ├── desenho.py       # funções de desenho e texto animado
+    └── telas/           # menu, seleção de time, catálogo, batalha e fim
 ```
 
-A regra de dependência é: `interface` pode importar `modelo`, mas `modelo` **nunca** importa `interface`. Assim, todas as regras do jogo podem ser lidas e testadas sem abrir uma janela.
+A pasta `modelo` não importa nada de `interface`, então as regras podem ser testadas ou simuladas sem abrir janela.
 
-## Conceitos de POO aplicados
+## Conceitos de POO usados
 
-| Conceito | Onde aparece |
-|---|---|
-| **Classes abstratas** | `Time`, `Servidor` e `Ferramentas` (via `ABC` e `@abstractmethod`) |
-| **Herança** | `RedTeam`, `BlueTeam` e `PurpleTeam` herdam de `Time`; os três servidores herdam de `Servidor`; as ferramentas herdam de `Ferramentas`; as telas herdam de `Tela` |
-| **Polimorfismo** | Cada ferramenta implementa seu próprio `usar()`; cada time e cada servidor define seu `nome` e sua `descricao` |
-| **Herança múltipla / Mixins** | `Servidor` combina `DefesaMixin` e `VulnerabilidadeMixin` |
-| **Encapsulamento** | Atributos privados (`__atributo`) com acesso por `@property` em todo o modelo |
-| **Composição** | `Batalha` possui um `Personagem`, um `Servidor` e uma lista de `Reacao`; `Personagem` possui um `Time` |
-| **Agregação** | `Jogo` mantém o catálogo de ferramentas |
-| **Validação no construtor** | `Reacao` e `Batalha` levantam `ValueError` para dados inválidos |
-| **Máquina de estados** | `Batalha` controla as etapas (`escolhendo_ferramenta`, `respondendo_quiz`, `fim`) e impede ações fora de hora com `RuntimeError` |
+- **Classes abstratas**: `Ferramentas`, `Servidor`, `Time` e `Tela` definem o contrato que as subclasses seguem.
+- **Herança**: `FerramentasBruta` herda de `FerramentasAtaque`; cada servidor e cada time herda da sua base.
+- **Polimorfismo**: a `Batalha` chama `servidor.reagir()` sem saber qual servidor é, e cada subclasse reage do seu jeito.
+- **Mixins**: `DefesaMixin` e `VulnerabilidadeMixin` dão defesa e fraquezas aos servidores.
+- **Encapsulamento**: atributos privados com propriedades de leitura.
+- **Dataclasses**: `ResultadoTurno` e `ResultadoServidor` carregam os dados de cada turno da `Batalha` para a interface.
 
-## Diagrama de classes
+## Como modificar o jogo
 
-O diagrama UML completo está em [`docs/Diagrama.png`](docs/Diagrama.png).
+### Adicionar uma ferramenta
 
-## Tecnologias
+Em `modelo/catalogo.py`, acrescente uma linha na lista de `Catalogo.padrao()`, ou use `catalogo.adicionar(...)`:
 
-- Python
-- Pygame
+```python
+# (nome, descricao, dano, ruido, comando=..., fraqueza=...)
+FerramentasAtaque("Nikto", "Escaneia falhas conhecidas em servidores web.", 18, 7,
+                  comando="nikto -h {alvo}", fraqueza="xss")
+
+# (nome, descricao, cura, ruido, comando=...)
+FerramentasDefesa("MAC Changer", "Troca o endereço MAC da placa de rede.", 22, 4,
+                  comando="macchanger -r eth0")
+```
+
+`{alvo}` no comando é substituído pelo endereço do servidor (por exemplo `web.corp`) no terminal da batalha. O nome da fraqueza precisa ser igual ao usado no servidor.
+
+### Adicionar um servidor
+
+1. Em `modelo/servidores.py`, crie uma subclasse de `Servidor`, com `descricao` e `reagir()`:
+
+```python
+class ServidorEmail(Servidor):
+    def __init__(self):
+        super().__init__(
+            nome="Servidor de Email",
+            vida=220,
+            defesa=7,
+            alvo="mail.corp",
+            vulnerabilidades=["senha_fraca", "xss"],
+        )
+
+    @property
+    def descricao(self):
+        return "Guarda as caixas de entrada da empresa."
+
+    def reagir(self):
+        return ResultadoServidor("Filtro de spam ativado", dano_hacker=3)
+```
+
+2. Adicione a imagem em `assets/imagens/` e registre a chave em `IMAGENS`, em `interface/config.py`.
+3. Inclua o servidor na lista `FASES`, em `interface/jogo.py`.
+
+### Ajustar o balanceamento
+
+Os números ficam em poucos lugares: vida e ataque em `Personagem`, multiplicadores em cada `Time`, vida e defesa em cada servidor, e valores das ferramentas no catálogo. A variação aleatória (80% a 120%) está em `Batalha.aplicar_efeito`.
+
+## Licença
+
+Defina a licença do projeto antes de publicar (por exemplo MIT) e adicione um arquivo `LICENSE`.
