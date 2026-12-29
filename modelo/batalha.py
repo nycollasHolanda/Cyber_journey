@@ -66,10 +66,6 @@ class Batalha:
     def terminou(self):
         return self.__etapa == self.FIM
 
-    @property
-    def venceu(self):
-        return self.hackeado
-
     # ---- efeitos nas duas vidas ----
     def aplicar_efeito(self, dano_servidor=0, ruido=0, cura=0, fraqueza=None):
         """Dano vai para o servidor; ruído tira vida do hacker; cura devolve vida ao hacker."""

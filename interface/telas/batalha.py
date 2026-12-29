@@ -5,7 +5,6 @@ import interface.config as config
 from interface.telas.telas import (Tela, ListaOpcoes, foi_confirmacao, cor_do_time, tinta_do_time, tipo_da_ferramenta, cor_do_tipo, previa)
 from interface.desenho import (desenhar_caixa, desenhar_coracao, desenhar_texto, desenhar_barra, desenhar_imagem, quebrar_texto, TextoDigitado)
 from modelo.batalha import Batalha
-from modelo.personagem import Personagem
 
 # Batalha
 class TelaBatalha(Tela):
@@ -97,7 +96,7 @@ class TelaBatalha(Tela):
         self.__log.append((texto, cor))
         del self.__log[:-50]          # guarda só as últimas 50
 
-    def __resgistrar_resultado(self, ferramenta, resultado):
+    def __registrar_resultado(self, ferramenta, resultado):
         comando = ferramenta.comando.format(alvo=self.__servidor.alvo)
         self.__registrar(f"$ {comando}", config.BRANCO)
 
@@ -118,7 +117,7 @@ class TelaBatalha(Tela):
         if hasattr(ferramenta, "dano"):
             self.__tremor = 0.4
         texto = f"{resultado.ferramenta}: dano {resultado.dano:.0f} | cura {resultado.cura:.0f} | ruído {resultado.ruido:.0f}"
-        self.__resgistrar_resultado(ferramenta, resultado)
+        self.__registrar_resultado(ferramenta, resultado)
         self.__mostrar("* " + texto)
 
     def __executar_turno_servidor(self):
@@ -166,7 +165,13 @@ class TelaBatalha(Tela):
 
         # informações do servidor (direita)
         x, y = 430, 12
-        desenhar_imagem(tela, rec, self.__chave_imagem, pygame.Rect(x + deslocamento, y, 160, 156))
+        desenhar_imagem(tela, rec, self.__chave_imagem, pygame.Rect(x + deslocamento + 28, 20, 104, 104))
+
+        # texto do servidor, centralizado sob a imagem
+        centro = 510
+        servidor = self.__servidor
+        desenhar_texto(tela, servidor.nome.upper(), pequena, config.BRANCO, centro, 120, centro=True)
+        desenhar_texto(tela, servidor.alvo, pequena, config.CINZA, centro, 136, centro=True)
         
     def __desenhar_barra(self, tela, rec):
         pequena = rec.fonte(config.TAM_PEQUENA)
@@ -177,8 +182,11 @@ class TelaBatalha(Tela):
         desenhar_texto(tela, f"{round(self.__hacker_exibida)}/{b.vida_hacker_max}", pequena, config.BRANCO, 94, 192, centro=True)
 
         # Barra de vida do servidor
-        desenhar_barra(tela, pygame.Rect(460, 172, 100, 15), self.__servidor_exibida, b.vida_servidor_max)
-        desenhar_texto(tela, f"{round(self.__servidor_exibida)}/{b.vida_servidor_max}", pequena, config.BRANCO, 510, 192, centro=True)
+        desenhar_barra(tela, pygame.Rect(460, 162, 100, 15), self.__servidor_exibida, b.vida_servidor_max)
+        desenhar_texto(tela, f"{round(self.__servidor_exibida)}/{b.vida_servidor_max}", pequena, config.BRANCO, 510, 182, centro=True)
+
+        # Detalhes do servidor, abaixo da barra
+        desenhar_texto(tela, f"DEFESA: {b.servidor.defesa}", pequena, config.AZUL, 510, 198, centro=True)
 
     def __desenhar_mensagem(self, tela, rec):
         """Desenha a mensagem atual apresentada ao jogador."""
