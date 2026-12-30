@@ -116,9 +116,9 @@ class TelaBatalha(Tela):
         resultado = self.__batalha.usar_ferramenta(ferramenta)
         if hasattr(ferramenta, "dano"):
             self.__tremor = 0.4
-        texto = f"{resultado.ferramenta}: dano {resultado.dano:.0f} | cura {resultado.cura:.0f} | ruído {resultado.ruido:.0f}"
+        texto = f"* {ferramenta.usar()}"
         self.__registrar_resultado(ferramenta, resultado)
-        self.__mostrar("* " + texto)
+        self.__mostrar(texto)
 
     def __executar_turno_servidor(self):
         r = self.__batalha.turno_servidor()

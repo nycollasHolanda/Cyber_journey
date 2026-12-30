@@ -1,4 +1,3 @@
-# ria a janela, guarda o loop e controla qual tela está ativa.
 import pygame
 from . import config
 from interface.recursos import Recursos
@@ -12,7 +11,6 @@ from interface.telas.catalogo import TelaCatalogo
 from interface.telas.batalha import TelaBatalha
 from interface.telas.final import TelaFim
 
-#chama as imagens
 FASES = [
     (ServidorWeb, "servidor_web"),
     (ServidorArquivos, "servidor_arquivos"),

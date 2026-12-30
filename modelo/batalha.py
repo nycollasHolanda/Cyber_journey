@@ -51,7 +51,7 @@ class Batalha:
         return self.__etapa
 
     @property
-    def hackeado(self):                    # sem parâmetro!
+    def hackeado(self):
         return self.__servidor.derrotado
 
     @property
@@ -68,18 +68,21 @@ class Batalha:
 
     # ---- efeitos nas duas vidas ----
     def aplicar_efeito(self, dano_servidor=0, ruido=0, cura=0, fraqueza=None):
+        INICIO_VARIACAO = 0.80
+        FIM_VARIACAO = 1.20
+        
         """Dano vai para o servidor; ruído tira vida do hacker; cura devolve vida ao hacker."""
         if dano_servidor < 0 or ruido < 0 or cura < 0:
             raise ValueError("Dano, ruído e cura não podem ser negativos.")
 
         dano_real, cura_real, ruido_real = 0, 0, 0
         if dano_servidor > 0:
-            dano_real = self.__servidor.receber_dano(dano_servidor * random.uniform(0.80, 1.20), fraqueza)
+            dano_real = self.__servidor.receber_dano(dano_servidor * random.uniform(INICIO_VARIACAO, FIM_VARIACAO), fraqueza)
         if cura > 0:
-            cura_real = (cura * random.uniform(0.80, 1.20))
+            cura_real = (cura * random.uniform(INICIO_VARIACAO, FIM_VARIACAO))
             self.__vida_hacker = min(self.__vida_hacker_max, self.__vida_hacker + cura_real)
         if ruido > 0:
-            ruido_real = (ruido * random.uniform(0.80, 1.20))
+            ruido_real = (ruido * random.uniform(INICIO_VARIACAO, FIM_VARIACAO))
             self.__vida_hacker = max(0, self.__vida_hacker - ruido_real)
         return dano_real, cura_real, ruido_real
 

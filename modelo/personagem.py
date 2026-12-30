@@ -91,7 +91,7 @@ class PurpleTeam(Time):
 
 class Personagem:
     def __init__(self, nome, time, vida = 100, ataque=5):
-        """Inicializa o personagem com nome, time, ataque e defesa."""
+        """Inicializa o personagem com nome, time e ataque."""
         self.__nome = nome
         self.__time = time
         self.__vida = vida
