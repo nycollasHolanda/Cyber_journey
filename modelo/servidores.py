@@ -91,7 +91,7 @@ class Servidor(DefesaMixin, VulnerabilidadeMixin, ABC):
 
     @abstractmethod
     def reagir(self):
-        """Decide a ação do servidor no turno dele um ResultadoServidor."""
+        """Decide a ação do servidor em seu próprio turno."""
         pass
 
     def estimar_dano(self, dano, fraqueza=None):
@@ -114,7 +114,7 @@ class ServidorWeb(Servidor):
             nome="Servidor Web",
             vida=120,
             defesa=6,
-            alvo = "web.corp",
+            alvo="web.corp",
             vulnerabilidades=["sql_injection", "xss"],
         )
 
