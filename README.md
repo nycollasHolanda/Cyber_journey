@@ -6,6 +6,10 @@ Cada ferramenta possui características próprias: algumas causam dano ao servid
 
 Seu objetivo é invadir os servidores antes que seja descoberto.
 
+## Demonstração
+
+https://github.com/nycollasHolanda/Cyber_journey/assets/demos/Cyber_journey.mp4
+
 ## Como jogar
 
 O objetivo é zerar a vida do servidor sem zerar a sua.
