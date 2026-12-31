@@ -8,7 +8,7 @@ Seu objetivo é invadir os servidores antes que seja descoberto.
 
 ## Demonstração
 
-https://github.com/nycollasHolanda/Cyber_journey/raw/refs/heads/main/assets/demos/Cyber_journey.mp4
+[https://github.com/nycollasHolanda/Cyber_journey/raw/refs/heads/main/assets/demos/Cyber_journey.mp4](https://github.com/user-attachments/assets/91ec3344-a535-4a2c-ace1-08cf0688d4fc)
 
 ## Como jogar
 
